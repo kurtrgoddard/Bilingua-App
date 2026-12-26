@@ -24,7 +24,7 @@
     if (meta) meta.content = l === 'en' ? '#191B1E' : '#97D6B7';
     document.dispatchEvent(new CustomEvent('langue', { detail: l }));
   }
-  function off() { still(); held = true; frame('off'); setLang('en'); if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {} }
+  function off() { still(); held = true; frame('off'); setLang('en'); if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(8); }
   function on() {
     still(); held = false;
     if (locked) return;
@@ -41,20 +41,25 @@
   }
 
   function wire(p) {
-    var downAt = 0, handled = 0;
+    var downAt = 0, handled = 0, pend = null, wait = 0;
+    function go() { clearTimeout(wait); var f = pend; pend = null; if (f) f(); }
     p.addEventListener('pointerdown', function (e) {
       if (e.button) return;
       handled = Date.now();
-      if (locked) { lock(false); downAt = 0; return; }
       try { p.setPointerCapture(e.pointerId); } catch (x) {}
-      downAt = Date.now(); off();
+      downAt = Date.now(); pend = locked ? function () { lock(false); } : off;
+      /* a thumb may be on its way to scroll: wait and see before the lights go out */
+      if (e.pointerType !== 'touch') go(); else if (!locked) wait = setTimeout(go, 120);
     });
-    function up() {
-      if (!held) return;
+    function up(e) {
       handled = Date.now();
+      if (pend) { if (e.type === 'pointerup') go(); else { clearTimeout(wait); pend = null; } }
+      if (!held) return;
       /* a quick tap still shows you what it does */
       if (Date.now() - downAt < 260) { later(1100, on); held = false; } else on();
     }
+    /* once the lights are out, a drifting finger doesn't scroll them back on */
+    p.addEventListener('touchmove', function (e) { if (held && e.cancelable) e.preventDefault(); }, { passive: false });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { p.addEventListener(t, up); });
     p.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     p.addEventListener('dragstart', function (e) { e.preventDefault(); });
