@@ -4,6 +4,7 @@
 //   POST {op:"mine", jeton}    -> that person's own state
 //   POST {op:"cancel", jeton}  -> take them off and delete their row
 //   POST {op:"invite", code}   -> is this link real, and is its sender learning?
+//   POST {op:"suivi"}          -> counts now and on the last few mornings
 //   POST {op:"admin", action, data} + x-op-key -> operator page
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -71,6 +72,8 @@ Deno.serve(async (req) => {
     }
     case "invite":
       return await call("sp_invite", { p_code: text(b.code, 20) });
+    case "suivi":
+      return await call("sp_suivi");
     case "admin": {
       const key = req.headers.get("x-op-key") ?? "";
       if (!key) return json({ ok: false, raison: "cle" }, 401);

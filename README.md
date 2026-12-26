@@ -29,7 +29,7 @@ Everyone stays on the list, but they still need an email from you.
 | `site/` | The website. Plain files, no build step to deploy. |
 | `design/switche-pas/` | The drawn switch and the source of the main page. Edit `index.src.html`, then run `python3 design/switche-pas/build.py` (needs `shapely`). |
 | `site/missions.js` | The errand cards. |
-| `supabase/migrations/0004` to `0006` | Tables, rules, permissions, the Thursday deadline, and the daily deletion of old signups. |
+| `supabase/migrations/0004` to `0007` | Tables, rules, permissions, the Thursday deadline, a daily note of the counts, and the daily deletion of old signups. |
 | `supabase/functions/switche-pas/` | The only endpoint the site calls. |
 | `legal/`, `LEGAL-ANALYSIS.md` | Research notes from July 2026. Not legal advice, and written for the earlier version. |
 | `archive/2026-07-la-table/` | The earlier versions: the game, the reserved tables, and their planning docs. |
