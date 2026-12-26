@@ -9,8 +9,11 @@
   function put(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} }
 
   /* both languages go in; the stylesheet shows one */
+  function espaces(t) {   /* Canadian French: no break before : » h $ or after « */
+    return t.replace(/ :/g, '\u00a0:').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/(\d) (h\b|\$)/g, '$1\u00a0$2').replace(/(\u00a0h) (\d\d)/g, '$1\u00a0$2');
+  }
   function both(el, fr, en) {
-    el.textContent = '';
+    el.textContent = ''; fr = espaces(fr);
     [['fr', fr], ['en', en]].forEach(function (p) { var s = document.createElement('span'); s.lang = p[0]; s.textContent = p[1]; el.appendChild(s); });
   }
   function call(body) {
@@ -20,7 +23,8 @@
   }
 
   function jour(iso, l) {
-    return new Date(iso + 'T12:00:00').toLocaleDateString(l === 'fr' ? 'fr-CA' : 'en-CA', { weekday: 'long', day: 'numeric', month: 'long' });
+    var t = new Date(iso + 'T12:00:00').toLocaleDateString(l === 'fr' ? 'fr-CA' : 'en-CA', { weekday: 'long', day: 'numeric', month: 'long' });
+    return l === 'fr' ? t.replace(/ 1 /, ' 1er ') : t;
   }
   function heureEn(h) {
     var m = /^(\d{1,2})\s*h\s*(\d{2})?/.exec(h || ''); if (!m) return h || '';
@@ -62,9 +66,9 @@
     if (s.statut === 'annule') both($('s-texte'), 'Annulé. On se reprend un autre samedi.', "Called off. We’ll do another Saturday.");
     else if (s.statut === 'confirme') both($('s-texte'), 'C’est confirmé. ' + lieuFr + '.', "It’s on. " + lieuEn + '.');
     else if (mp || ma) {
-      if (s.date) both($('s-texte'), 'Il manque encore ' + m[0] + '. Sinon, on annule et on t’écrit. ' + lieuFr + '.', 'We still need ' + m[1] + ". If we don’t get there, we call it off and email you. " + lieuEn + '.');
-      else both($('s-texte'), 'Il manque encore ' + m[0] + '. Dès qu’on est assez, on choisit la date et on t’écrit.', 'We still need ' + m[1] + '. Once we have enough, we pick the date and email you.');
-    } else both($('s-texte'), s.date ? 'On est assez. On t’écrit pour confirmer. ' + lieuFr + '.' : 'On est assez! On choisit la date et on t’écrit.', s.date ? "We have enough. We’ll email you to confirm. " + lieuEn + '.' : "We have enough! We’re picking the date and we’ll email you.");
+      if (s.date) both($('s-texte'), 'Il manque encore ' + m[0] + '. Si on trouve pas assez de monde, on annule et on t’écrit. ' + lieuFr + '.', 'We still need ' + m[1] + ". If we don’t get there, we call it off and email you. " + lieuEn + '.');
+      else both($('s-texte'), 'Il manque encore ' + m[0] + '. Dès qu’on a assez de monde, on choisit la date et on t’écrit.', 'We still need ' + m[1] + '. Once we have enough, we pick the date and email you.');
+    } else both($('s-texte'), s.date ? 'On a assez de monde. On t’écrit pour confirmer. ' + lieuFr + '.' : 'On a assez de monde! On choisit la date et on t’écrit.', s.date ? "We have enough. We’ll email you to confirm. " + lieuEn + '.' : "We have enough! We’re picking the date and we’ll email you.");
 
     var annule = s.statut === 'annule';
     $('rangs').hidden = annule; $('inscrire').hidden = !!moi || annule;
@@ -81,25 +85,25 @@
     $('m-nom').textContent = moi.prenom;
     $('m-inviter').hidden = s.statut === 'annule';
     $('m-agenda').hidden = !(s.date && s.statut !== 'annule' && moi.place === 'dedans');
-    if (s.statut === 'annule') { both($('m-etat'), 'Cette sortie est annulée.', 'This outing is called off.'); both($('m-texte'), 'Désolé. Reviens voir le prochain samedi.', 'Sorry. Come back and see the next Saturday.'); return; }
+    if (s.statut === 'annule') { both($('m-etat'), 'Cette sortie est annulée.', 'This outing is called off.'); both($('m-texte'), 'Désolé. La prochaine date va être affichée ici.', 'Sorry. The next date will be posted here.'); return; }
     if (moi.place === 'attente') {
       both($('m-etat'), 'T’es en attente.', "You’re on the waiting list.");
-      both($('m-texte'), 'Les places s’ouvrent quand du monde qui parle français s’inscrit. T’en connais? Envoie ton lien. Si cette personne vient, tu rentres aussi.', "Spots open when people who speak French sign up. Know one? Send them your link. If they come, you’re in too.");
+      both($('m-texte'), 'Les places s’ouvrent quand du monde qui parle français s’inscrit. Tu connais quelqu’un? Envoie-lui ton lien. Si cette personne s’inscrit, t’as ta place toi aussi.', "Spots open when people who speak French sign up. Know someone? Send them your link. If they sign up, you’re in too.");
     } else if (moi.cote === 'parle') {
-      both($('m-etat'), s.statut === 'confirme' ? 'T’as ta place. On se voit là.' : 'T’as ta place. Merci.', s.statut === 'confirme' ? "You’re in. See you there." : "You’re in. Thank you.");
+      both($('m-etat'), s.statut === 'confirme' ? 'T’as ta place. On se voit au marché.' : 'T’as ta place. Merci.', s.statut === 'confirme' ? "You’re in. See you at the market." : "You’re in. Thank you.");
       both($('m-texte'), 'Rien à préparer. Apporte ta liste d’épicerie. Tu peux inviter quelqu’un à venir avec toi.', 'Nothing to prepare. Bring your grocery list. You can invite someone to come with you.');
     } else {
-      both($('m-etat'), s.statut === 'confirme' ? 'T’as ta place. On se voit là.' : 'T’as ta place.', s.statut === 'confirme' ? "You’re in. See you there." : "You’re in.");
+      both($('m-etat'), s.statut === 'confirme' ? 'T’as ta place. On se voit au marché.' : 'T’as ta place.', s.statut === 'confirme' ? "You’re in. See you at the market." : "You’re in.");
       both($('m-texte'), 'Tu connais sûrement quelqu’un qui parle français et à qui tu parles toujours en anglais. Envoie-lui ton lien.', 'You probably know someone who speaks French that you only ever talk to in English. Send them your link.');
     }
   }
 
   var MOTS = {
     prenom: ['Il manque ton prénom.', 'Your first name is missing.', 'prenom'],
-    courriel: ['Vérifie ton courriel, il a pas l’air complet.', "Check your email, it doesn’t look complete.", 'courriel'],
+    courriel: ['Vérifie ton adresse courriel, elle a pas l’air complète.', "Check your email, it doesn’t look complete.", 'courriel'],
     cote: ['Choisis : tu parles français, ou tu apprends?', 'Pick one: you speak French, or you’re learning?', null],
     adulte: ['C’est pour les 18 ans et plus. Coche la case si c’est ton cas.', 'This is for ages 18 and up. Tick the box if that’s you.', 'adulte'],
-    ferme: ['Cette sortie prend plus d’inscriptions. Recharge la page pour voir la prochaine.', 'This outing isn’t taking names any more. Reload to see the next one.', null],
+    ferme: ['Les inscriptions sont fermées pour cette sortie. Recharge la page pour voir la prochaine.', 'This outing isn’t taking names any more. Reload to see the next one.', null],
     doucement: ['Beaucoup de monde en même temps. Réessaie dans quelques minutes.', 'Lots of people at once. Try again in a few minutes.', null],
     panne: ['Ça a pas marché de notre côté. Réessaie, ou écris à kurtrgoddard@gmail.com et on t’ajoute.', "That didn’t work on our end. Try again, or email kurtrgoddard@gmail.com and we’ll add you.", null]
   };
@@ -142,10 +146,10 @@
   var sur = 0;
   $('m-annuler').addEventListener('click', function () {
     var b = this;
-    if (Date.now() - sur > 6000) { sur = Date.now(); both(b, 'Sûr·e? Appuie encore pour t’enlever', 'Sure? Press again to come off the list');
-      setTimeout(function () { if (moi) both(b, 'Je peux plus venir', "I can’t come any more"); }, 6000); return; }
+    if (Date.now() - sur > 6000) { sur = Date.now(); both(b, 'C’est sûr? Appuie encore et on t’enlève de la liste', 'Sure? Press again to come off the list');
+      setTimeout(function () { if (moi) both(b, 'Finalement, je peux pas venir', "I can’t come any more"); }, 6000); return; }
     b.disabled = true;
-    call({ op: 'cancel', jeton: moi.jeton }).then(function (r) { if (!r.ok) throw 0; put(KEY, null); moi = null; sur = 0; both(b, 'Je peux plus venir', "I can’t come any more"); both($('m-copie'), '', ''); return charger(); })
+    call({ op: 'cancel', jeton: moi.jeton }).then(function (r) { if (!r.ok) throw 0; put(KEY, null); moi = null; sur = 0; both(b, 'Finalement, je peux pas venir', "I can’t come any more"); both($('m-copie'), '', ''); return charger(); })
       .catch(function () { both($('m-copie'), 'Ça a pas marché. Réessaie.', "That didn’t work. Try again."); }).then(function () { b.disabled = false; });
   });
 
@@ -188,7 +192,7 @@
   function dis(t) { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t), v = voix(); u.lang = 'fr-CA'; if (v) u.voice = v; u.rate = .92; speechSynthesis.speak(u); }
   function voix() { var v = speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); }); return v.filter(function (x) { return /CA/i.test(x.lang); })[0] || v[0]; }
   if ('speechSynthesis' in window) { var check = function () { $('c-ecoute').hidden = !voix(); }; check(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', check); }
-  $('c-autre').addEventListener('click', function () { var k; do { k = Math.floor(Math.random() * M.length); } while (k === n && M.length > 1); n = k; both($('c-quoi'), M[n].fr, M[n].en); $('c-debut').textContent = '« ' + M[n].d + ' »'; });
+  $('c-autre').addEventListener('click', function () { var k; do { k = Math.floor(Math.random() * M.length); } while (k === n && M.length > 1); n = k; both($('c-quoi'), M[n].fr, M[n].en); $('c-debut').textContent = '«\u00a0' + M[n].d + '\u00a0»'; });
   $('c-ecoute').addEventListener('click', function () { dis(M[n].fr + ' ' + M[n].d); });
 
   charger();

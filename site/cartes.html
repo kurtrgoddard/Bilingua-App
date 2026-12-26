@@ -18,7 +18,7 @@
 <main class="marge" style="padding-bottom:5rem">
   <div class="ecran bloc" style="padding-block:1.6rem 2.4rem">
     <h1 style="font-size:clamp(2.8rem,10vw,6rem)"><span lang="fr">Les missions</span><span lang="en">The errands</span></h1>
-    <p><span lang="fr">Une par groupe, tirée au hasard. Pas besoin que le kiosque parle français : c’est entre vous trois que ça se passe.</span><span lang="en">One per group, picked at random. The vendor doesn’t need to speak French. It happens between the three of you.</span></p>
+    <p><span lang="fr">Une par groupe, tirée au hasard. Pas besoin que les marchands parlent français : c’est entre vous trois que ça se passe. Si vous arrêtez pour jaser, tassez-vous sur le côté.</span><span lang="en">One per group, picked at random. The vendor doesn’t need to speak French. It happens between the three of you. If you stop to talk, step to the side.</span></p>
     <p><button class="ruban" type="button" id="imprimer"><span lang="fr">Imprime les cartes</span><span lang="en">Print the cards</span></button></p>
     <p><small><span lang="fr">Trois feuilles, huit cartes par feuille.</span><span lang="en">Three sheets, eight cards each. They always print in French.</span></small></p>
   </div>
@@ -29,7 +29,7 @@
 <script>
 (function () {
   var ul = document.getElementById('cartes');
-  function span(l, t, k) { var s = document.createElement('span'); s.lang = l; s.textContent = t; if (k) s.className = k; return s; }
+  function span(l, t, k) { if (l === 'fr') t = t.replace(/ :/g, '\u00a0:').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/(\d) \$/g, '$1\u00a0$'); var s = document.createElement('span'); s.lang = l; s.textContent = t; if (k) s.className = k; return s; }
   MISSIONS.forEach(function (m) {
     var li = document.createElement('li'), q = document.createElement('p'), d = document.createElement('p');
     q.className = 'quoi'; q.append(span('fr', m.fr), span('en', m.en));

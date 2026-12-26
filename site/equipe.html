@@ -72,9 +72,9 @@
 
   /* one message, both languages, sent from the operator's own mail app */
   function message(s) {
-    var fr = s.date && day(s.date, 'fr-CA'), en = s.date && day(s.date, 'en-CA'), page = 'https://bilingua.app/';
-    if (s.statut === 'annule') return ['Switche pas : annulé ' + (fr || ''), 'Salut!\n\nOn annule' + (fr ? ' ' + fr : '') + ' : pas assez de monde cette fois. Le prochain samedi va être sur ' + page + '\n\n---\n\nHi! We’re calling off' + (en ? ' ' + en : ' this one') + ': not enough people this time. The next Saturday will be at ' + page + '\n'];
-    if (s.statut === 'confirme') return ['Switche pas : c’est confirmé, ' + fr, 'Salut!\n\nC’est confirmé : ' + fr + ', ' + s.heure + '.\n' + s.lieu_fr + (s.note_fr ? '. ' + s.note_fr : '') + '.\n\nApporte ta liste d’épicerie. Tu peux plus venir? Réponds à ce courriel' + (s.attente ? ', quelqu’un attend ta place' : '') + '.\n\n---\n\nHi! It’s on: ' + en + ', ' + heureEn(s.heure) + '.\n' + s.lieu_en + (s.note_en || s.note_fr ? '. ' + (s.note_en || s.note_fr) : '') + '.\n\nBring your grocery list. Can’t make it? Reply to this email' + (s.attente ? ', someone is waiting for the spot' : '') + '.\n'];
+    var fr = s.date && day(s.date, 'fr-CA').replace(/ 1 /, ' 1er '), en = s.date && day(s.date, 'en-CA'), page = 'https://bilingua.app/';
+    if (s.statut === 'annule') return ['Switche pas : ' + (fr ? 'la sortie du ' + fr + ' est annulée' : 'sortie annulée'), 'Salut!\n\nOn annule la sortie' + (fr ? ' du ' + fr : '') + ' : pas assez de monde cette fois. La prochaine date va être affichée ici : ' + page + '\n\n---\n\nHi! We’re calling off' + (en ? ' ' + en : ' this one') + ': not enough people this time. The next Saturday will be at ' + page + '\n'];
+    if (s.statut === 'confirme') return ['Switche pas : c’est confirmé, ' + fr, 'Salut!\n\nC’est confirmé : ' + fr + ', ' + s.heure + '.\n' + s.lieu_fr + (s.note_fr ? '. ' + s.note_fr : '') + '.\n\nApporte ta liste d’épicerie. Finalement, tu peux pas venir? Réponds à ce courriel' + (s.attente ? ', quelqu’un attend ta place' : '') + '. Sinon, à samedi!\n\n---\n\nHi! It’s on: ' + en + ', ' + heureEn(s.heure) + '.\n' + s.lieu_en + (s.note_en || s.note_fr ? '. ' + (s.note_en || s.note_fr) : '') + '.\n\nBring your grocery list. Can’t make it? Reply to this email' + (s.attente ? ', someone is waiting for the spot' : '') + '.\n'];
     return ['Switche pas' + (fr ? ' : ' + fr : ''), 'Salut!\n\n\n---\n\nHi!\n\n'];
   }
   function draw(r) {
