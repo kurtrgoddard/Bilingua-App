@@ -65,11 +65,15 @@
     else both($('s-titre'), 'Le premier samedi', 'The first Saturday');
 
     var off = s.annule_le && !s.date, offFr = off ? 'La sortie du ' + jour(s.annule_le, 'fr') + ' est annulée. ' : '', offEn = off ? cap(jour(s.annule_le, 'en')) + ' is called off. ' : '';
-    if (s.statut === 'confirme') both($('s-texte'), 'C’est confirmé. ' + lieuFr + '.', "It’s on. " + lieuEn + '.');
-    else if (mp || ma) {
-      if (s.date) both($('s-texte'), 'Il manque encore ' + m[0] + '. Si on trouve pas assez de monde, on annule et on t’écrit. ' + lieuFr + '.', 'We still need ' + m[1] + ". If we don’t get there, we call it off and email you. " + lieuEn + '.');
+    var avantFr = s.limite ? 'On décide au plus tard le ' + jour(s.limite, 'fr') + '. ' : '', avantEn = s.limite ? 'We decide by ' + jour(s.limite, 'en') + '. ' : '';
+    if (s.statut === 'confirme') {
+      var f = mp && manque(mp, 0);
+      both($('s-texte'), f ? 'C’est confirmé, mais il nous manque ' + f[0] + '. Tu connais quelqu’un? ' + lieuFr + '.' : 'C’est confirmé. ' + lieuFr + '.', f ? 'It’s on, but we’re short ' + f[1] + '. Know someone? ' + lieuEn + '.' : 'It’s on. ' + lieuEn + '.');
+    } else if (mp || ma) {
+      if (s.date) both($('s-texte'), 'Pas encore confirmé : il manque ' + m[0] + '. ' + avantFr + 'Si on trouve pas assez de monde, on annule et on t’écrit. ' + lieuFr + '.', 'Not confirmed yet: we need ' + m[1] + '. ' + avantEn + 'If we don’t find enough people, we call it off and email you. ' + lieuEn + '.');
       else both($('s-texte'), offFr + 'Il manque encore ' + m[0] + '. Dès qu’on a assez de monde, on choisit la date et on t’écrit.', offEn + 'We still need ' + m[1] + '. Once we have enough, we pick the date and email you.');
-    } else both($('s-texte'), s.date ? 'On a assez de monde. On t’écrit pour confirmer. ' + lieuFr + '.' : offFr + 'On a assez de monde! On choisit la date et on t’écrit.', s.date ? "We have enough. We’ll email you to confirm. " + lieuEn + '.' : offEn + "We have enough! We’re picking the date and we’ll email you.");
+    } else if (s.date) both($('s-texte'), 'On a assez de monde, mais c’est pas encore confirmé. ' + avantFr + 'On t’écrit dans les deux cas. ' + lieuFr + '.', 'We have enough people, but it’s not confirmed yet. ' + avantEn + 'We email you either way. ' + lieuEn + '.');
+    else both($('s-texte'), offFr + 'On a assez de monde! On choisit la date et on t’écrit.', offEn + 'We have enough! We’re picking the date and we’ll email you.');
 
     $('rangs').hidden = false; $('inscrire').hidden = !!moi;
     both($('r-parle'), 'Parlent français : ' + s.parle, 'Speak French: ' + s.parle);
@@ -179,7 +183,6 @@
     });
   }
 
-  if (avec) { $('invite-mot').hidden = false; document.querySelector('[name=cote][value=parle]').checked = true; }
   $('je-parle').addEventListener('click', function () { document.querySelector('[name=cote][value=parle]').checked = true; });
 
   /* events that have passed take themselves down */
@@ -194,5 +197,15 @@
   $('c-autre').addEventListener('click', function () { var k; do { k = Math.floor(Math.random() * M.length); } while (k === n && M.length > 1); n = k; both($('c-quoi'), M[n].fr, M[n].en); $('c-debut').textContent = '«\u00a0' + M[n].d + '\u00a0»'; });
   $('c-ecoute').addEventListener('click', function () { dis(M[n].fr + ' ' + M[n].d); });
 
-  charger();
+  /* an invitation: only if the link is real, and the pitch depends on who sent it */
+  var lu = charger();
+  if (avec) Promise.all([call({ op: 'invite', code: avec }), lu]).then(function (x) {
+    if (!x[0].ok) { avec = ''; return; }
+    if (moi) return;
+    $('invite-haut').hidden = false;
+    if (x[0].de !== 'apprend') return;
+    both($('dit'), 'Cette personne apprend le français, et toi, tu le parles. Une heure, un samedi matin au marché Boyce : tu fais ton épicerie avec deux personnes de plus. Rien à préparer. C’est gratuit.',
+      'They’re learning French, and you speak it. One hour, one Saturday morning at the Boyce Market: you do your groceries with two extra people. Nothing to prepare. It’s free.');
+    if (!document.querySelector('[name=cote]:checked')) document.querySelector('[name=cote][value=parle]').checked = true;
+  }).catch(function () {});
 })();

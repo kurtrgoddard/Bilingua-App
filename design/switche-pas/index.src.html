@@ -6,7 +6,7 @@
 <title>Switche pas : fais ton épicerie en français à Fredericton</title>
 <meta name="description" content="Saturday mornings at the Boyce Market in Fredericton: do your groceries in French, in threes, with someone who won't switch to English on you. Free. / Le samedi matin au marché Boyce, on fait l'épicerie en français, à trois. Gratuit.">
 <meta property="og:title" content="Switche pas">
-<meta property="og:description" content="Le samedi matin au marché Boyce, à trois. Personne te répond en anglais. / Saturday groceries in French at the Boyce Market, Fredericton.">
+<meta property="og:description" content="Le samedi matin au marché Boyce, à trois. Entre vous, personne switche à l’anglais. / Saturday groceries in French at the Boyce Market, Fredericton.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bilingua.app/">
 <meta property="og:image" content="https://bilingua.app/partage.png">
@@ -27,8 +27,9 @@
 <main>
 <section class="affiche marge">
   <div>
+    <p class="invitation" id="invite-haut" hidden><span class="ruban"><span lang="fr">Quelqu’un que tu connais veut y aller avec toi.</span><span lang="en">Someone you know wants to go with you.</span></span></p>
     <h1><span lang="fr">Fais ton épicerie en français.</span><span lang="en">Do your groceries in French.</span></h1>
-    <p class="dit"><span lang="fr">Le samedi matin, au marché Boyce. Une personne qui parle français, deux qui apprennent, une mission à faire ensemble. Personne te répond en anglais. C’est gratuit.</span><span lang="en">Saturday mornings at the Boyce Market. One person who speaks French, two who are learning, one errand to do together. Nobody answers you in English. It’s free.</span></p>
+    <p class="dit" id="dit"><span lang="fr">Le samedi matin au marché Boyce : une personne qui parle français, deux qui apprennent. Le français, c’est entre vous trois, même si les marchands parlent anglais. C’est gratuit.</span><span lang="en">Saturday mornings at the Boyce Market: one person who speaks French, two who are learning. The French is between the three of you, even if the vendors speak English. It’s free.</span></p>
     <a class="ruban grand" href="#qui"><span lang="fr">J’y vais</span><span lang="en">I’m going</span></a>
   </div>
   <div class="interrupteur">
@@ -50,8 +51,7 @@
 
     <div id="cote-droit">
       <form id="inscrire" novalidate>
-        <p id="invite-mot" hidden><b><span lang="fr">Quelqu’un que tu connais t’attend pour y aller.</span><span lang="en">Someone you know is waiting to go with you.</span></b></p>
-        <fieldset>
+                <fieldset>
           <legend><span lang="fr">Toi, tu…</span><span lang="en">You…</span></legend>
           <div class="cotes">
             <label><input type="radio" name="cote" value="parle"><b><span lang="fr">parles français</span><span lang="en">speak French</span></b><small><span lang="fr">à l’aise, peu importe l’accent</span><span lang="en">comfortably, any accent</span></small></label>
@@ -72,6 +72,7 @@
         <label class="coche"><input type="checkbox" name="adulte" id="adulte"><span lang="fr">J’ai 18 ans ou plus</span><span lang="en">I’m 18 or older</span></label>
         <p class="erreur" id="erreur" role="alert" hidden></p>
         <div><button class="ruban grand" type="submit" id="envoyer"><span lang="fr">Mets-moi sur la liste</span><span lang="en">Put me on the list</span></button></div>
+        <p><a href="#securite"><span lang="fr">Avec qui, et comment ça reste sécuritaire</span><span lang="en">Who’ll be there, and how we keep it safe</span></a></p>
       </form>
 
       <div class="moi" id="moi" tabindex="-1" hidden>
@@ -95,7 +96,7 @@
     <li><b><span lang="fr">10 h</span><span lang="en">10:00</span></b><p><span lang="fr">On se retrouve au marché. Tu écris ton prénom sur un bout de ruban adhésif bleu et tu le colles sur ton manteau.</span><span lang="en">We meet at the market. You write your first name on a strip of blue tape and stick it on your coat.</span></p></li>
     <li><b><span lang="fr">10 h 05</span><span lang="en">10:05</span></b><p><span lang="fr">Vous partez à trois avec une mission. Vous marchez, vous regardez, vous jasez.</span><span lang="en">You head off in threes with an errand. You walk, you look around, you talk.</span></p></li>
     <li><b><span lang="fr">10 h 25</span><span lang="en">10:25</span></b><p><span lang="fr">Tout le monde revient, change de groupe et prend une autre mission.</span><span lang="en">Everyone comes back, swaps groups and takes a new errand.</span></p></li>
-    <li><b><span lang="fr">10 h 50</span><span lang="en">10:50</span></b><p><span lang="fr">C’est fini. Un café si ça te tente. Ton épicerie est faite.</span><span lang="en">Done. Coffee if you feel like it. And your groceries are bought.</span></p></li>
+    <li><b><span lang="fr">10 h 50</span><span lang="en">10:50</span></b><p><span lang="fr">C’est fini. Un café si ça te tente, ou finis ton épicerie.</span><span lang="en">Done. Coffee if you feel like it, or finish your shopping.</span></p></li>
   </ol>
 </section>
 
@@ -130,7 +131,7 @@
   </div>
 </section>
 
-<section class="marge bloc">
+<section class="marge bloc" id="securite">
   <h2><span lang="fr">Pour que tout le monde soit à l’aise</span><span lang="en">So everyone’s comfortable</span></h2>
   <ul class="simple">
     <li><span lang="fr">Toujours au marché, le matin, avec plein de monde autour.</span><span lang="en">Always at the market, in the morning, with plenty of people around.</span></li>
@@ -138,6 +139,7 @@
     <li><span lang="fr">On change de groupe à la mi-temps : personne reste pris avec personne.</span><span lang="en">Groups change halfway, so nobody’s stuck with anybody.</span></li>
     <li><span lang="fr">La personne responsable reste au point de rencontre du début à la fin. Dis « je change de groupe » et c’est fait, sans explication.</span><span lang="en">Someone in charge stays at the meeting spot the whole hour. Say you’re changing groups and it’s done, no explanation needed.</span></li>
     <li><span lang="fr">Des prénoms seulement. Pas de profils, pas de photos, pas de messages. Le site dit combien de personnes viennent, jamais qui.</span><span lang="en">First names only. No profiles, no photos, no messages. The site says how many are coming, never who.</span></li>
+    <li><span lang="fr">On vérifie pas l’identité des gens. C’est pour ça qu’on reste au marché, en groupe, avec du monde autour.</span><span lang="en">We don’t check anyone’s identity. That’s why we stay at the market, in groups, with people around.</span></li>
     <li><span lang="fr">18 ans et plus. Quelqu’un qui met les autres mal à l’aise revient pas.</span><span lang="en">18 and over. Anyone who makes people uncomfortable doesn’t come back.</span></li>
     <li><span lang="fr">Quelque chose allait pas? <a href="mailto:kurtrgoddard@gmail.com?subject=Switche%20pas">Écris à Kurt</a>, c’est lui qui organise.</span><span lang="en">Something wasn’t right? <a href="mailto:kurtrgoddard@gmail.com?subject=Switche%20pas">Email Kurt</a>, who runs it.</span></li>
   </ul>
