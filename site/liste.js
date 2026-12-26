@@ -61,17 +61,17 @@
     var s = sortie, mp = Math.max(0, s.min_parle - s.parle), ma = Math.max(0, s.min_apprend - s.apprend), m = manque(mp, ma);
     var lieuFr = s.lieu_fr + (s.note_fr ? '. ' + s.note_fr : ''), lieuEn = s.lieu_en + (s.note_en || s.note_fr ? '. ' + (s.note_en || s.note_fr) : '');
     if (s.date) both($('s-titre'), cap(jour(s.date, 'fr')) + ', ' + s.heure, cap(jour(s.date, 'en')) + ', ' + heureEn(s.heure));
+    else if (s.premier === false) both($('s-titre'), 'Le prochain samedi', 'The next Saturday');
     else both($('s-titre'), 'Le premier samedi', 'The first Saturday');
 
-    if (s.statut === 'annule') both($('s-texte'), 'Annulé. On se reprend un autre samedi.', "Called off. We’ll do another Saturday.");
-    else if (s.statut === 'confirme') both($('s-texte'), 'C’est confirmé. ' + lieuFr + '.', "It’s on. " + lieuEn + '.');
+    var off = s.annule_le && !s.date, offFr = off ? 'La sortie du ' + jour(s.annule_le, 'fr') + ' est annulée. ' : '', offEn = off ? cap(jour(s.annule_le, 'en')) + ' is called off. ' : '';
+    if (s.statut === 'confirme') both($('s-texte'), 'C’est confirmé. ' + lieuFr + '.', "It’s on. " + lieuEn + '.');
     else if (mp || ma) {
       if (s.date) both($('s-texte'), 'Il manque encore ' + m[0] + '. Si on trouve pas assez de monde, on annule et on t’écrit. ' + lieuFr + '.', 'We still need ' + m[1] + ". If we don’t get there, we call it off and email you. " + lieuEn + '.');
-      else both($('s-texte'), 'Il manque encore ' + m[0] + '. Dès qu’on a assez de monde, on choisit la date et on t’écrit.', 'We still need ' + m[1] + '. Once we have enough, we pick the date and email you.');
-    } else both($('s-texte'), s.date ? 'On a assez de monde. On t’écrit pour confirmer. ' + lieuFr + '.' : 'On a assez de monde! On choisit la date et on t’écrit.', s.date ? "We have enough. We’ll email you to confirm. " + lieuEn + '.' : "We have enough! We’re picking the date and we’ll email you.");
+      else both($('s-texte'), offFr + 'Il manque encore ' + m[0] + '. Dès qu’on a assez de monde, on choisit la date et on t’écrit.', offEn + 'We still need ' + m[1] + '. Once we have enough, we pick the date and email you.');
+    } else both($('s-texte'), s.date ? 'On a assez de monde. On t’écrit pour confirmer. ' + lieuFr + '.' : offFr + 'On a assez de monde! On choisit la date et on t’écrit.', s.date ? "We have enough. We’ll email you to confirm. " + lieuEn + '.' : offEn + "We have enough! We’re picking the date and we’ll email you.");
 
-    var annule = s.statut === 'annule';
-    $('rangs').hidden = annule; $('inscrire').hidden = !!moi || annule;
+    $('rangs').hidden = false; $('inscrire').hidden = !!moi;
     both($('r-parle'), 'Parlent français : ' + s.parle, 'Speak French: ' + s.parle);
     both($('r-apprend'), 'Apprennent : ' + s.apprend + (s.attente ? ', et ' + s.attente + ' en attente' : ''), 'Learning: ' + s.apprend + (s.attente ? ', and ' + s.attente + ' waiting' : ''));
     rang($('p-parle'), s.parle, s.min_parle, moi && moi.cote === 'parle');
@@ -83,9 +83,8 @@
     $('moi').hidden = !moi; if (!moi) return;
     var s = sortie;
     $('m-nom').textContent = moi.prenom;
-    $('m-inviter').hidden = s.statut === 'annule';
-    $('m-agenda').hidden = !(s.date && s.statut !== 'annule' && moi.place === 'dedans');
-    if (s.statut === 'annule') { both($('m-etat'), 'Cette sortie est annulée.', 'This outing is called off.'); both($('m-texte'), 'Désolé. La prochaine date va être affichée ici.', 'Sorry. The next date will be posted here.'); return; }
+    $('m-agenda').hidden = !(s.date && moi.place === 'dedans');
+    if (s.annule_le && !s.date) { both($('m-etat'), cap(jour(s.annule_le, 'fr')) + ', c’est annulé. T’es encore sur la liste.', cap(jour(s.annule_le, 'en')) + " is off. You’re still on the list."); both($('m-texte'), 'On t’écrit dès qu’il y a une nouvelle date.', "We’ll email you as soon as there’s a new date."); return; }
     if (moi.place === 'attente') {
       both($('m-etat'), 'T’es en attente.', "You’re on the waiting list.");
       both($('m-texte'), 'Les places s’ouvrent quand du monde qui parle français s’inscrit. Tu connais quelqu’un? Envoie-lui ton lien. Si cette personne s’inscrit, t’as ta place toi aussi.', "Spots open when people who speak French sign up. Know someone? Send them your link. If they sign up, you’re in too.");
@@ -171,7 +170,7 @@
       if (r && r.raison === 'inconnu') { put(KEY, null); moi = null; }
       return call().then(function (n) {
         if (!n.ok) throw 0;
-        sortie = n.sorties.filter(function (s) { return s.statut !== 'annule'; })[0] || n.sorties[0] || null;
+        sortie = n.sorties[0] || null;
         if (sortie) peindre();
         else { both($('s-titre'), 'Pas de samedi prévu', 'No Saturday planned'); both($('s-texte'), 'Reviens bientôt.', 'Check back soon.'); $('inscrire').hidden = true; }
       });
