@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 24 missions · Switche pas</title>
+<meta name="description" content="24 errands to do at the market in French, in threes. Print them or use your phone. / 24 missions à faire au marché, en français, à trois.">
+<meta name="theme-color" content="#97D6B7">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="sp.css">
+<script src="sp.js"></script>
+</head>
+<body class="p-cartes">
+<header class="haut marge ecran">
+  <a href="./"><b>Switche pas</b></a>
+  <button class="lien toujours" type="button" data-anglais aria-pressed="false"><span lang="fr"><span class="toujours" lang="en">English</span></span><span lang="en"><span class="toujours" lang="fr">Français</span></span></button>
+</header>
+<main class="marge" style="padding-bottom:5rem">
+  <div class="ecran bloc" style="padding-block:1.6rem 2.4rem">
+    <h1 style="font-size:clamp(2.8rem,10vw,6rem)"><span lang="fr">Les missions</span><span lang="en">The errands</span></h1>
+    <p><span lang="fr">Une par groupe, tirée au hasard. Pas besoin que les marchands parlent français : c’est entre vous trois que ça se passe. Si vous arrêtez pour jaser, tassez-vous sur le côté.</span><span lang="en">One per group, picked at random. The vendor doesn’t need to speak French. It happens between the three of you. If you stop to talk, step to the side.</span></p>
+    <p><button class="ruban" type="button" id="imprimer"><span lang="fr">Imprime les cartes</span><span lang="en">Print the cards</span></button></p>
+    <p><small><span lang="fr">Trois feuilles, huit cartes par feuille.</span><span lang="en">Three sheets, eight cards each. They always print in French.</span></small></p>
+  </div>
+  <ul class="cartes" id="cartes"></ul>
+</main>
+<noscript><p class="marge">Les missions ont besoin de JavaScript. / The errands need JavaScript.</p></noscript>
+<script src="missions.js"></script>
+<script>
+(function () {
+  var ul = document.getElementById('cartes');
+  function span(l, t, k) { if (l === 'fr') t = t.replace(/ :/g, '\u00a0:').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/(\d) \$/g, '$1\u00a0$'); var s = document.createElement('span'); s.lang = l; s.textContent = t; if (k) s.className = k; return s; }
+  MISSIONS.forEach(function (m) {
+    var li = document.createElement('li'), q = document.createElement('p'), d = document.createElement('p');
+    q.className = 'quoi'; q.append(span('fr', m.fr), span('en', m.en));
+    d.className = 'debut'; d.append(span('fr', '« ' + m.d + ' »', 'toujours'));
+    li.append(q, d); ul.appendChild(li);
+  });
+  var back = null;
+  addEventListener('beforeprint', function () { back = document.documentElement.dataset.l; document.documentElement.dataset.l = 'fr'; });
+  addEventListener('afterprint', function () { if (back) document.documentElement.dataset.l = back; });
+  document.getElementById('imprimer').addEventListener('click', function () { print(); });
+})();
+</script>
+</body>
+</html>

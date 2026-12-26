@@ -1,453 +1,173 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-l="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Table — Un·e francophone t'attend. Exprès. | Bilingua (Fredericton)</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>★</text></svg>">
-<meta name="description" content="La Table réserve une place à une vraie table, à Fredericton : un·e francophone qui veut être là, exprès, et qui ne switchera pas en anglais. / A reserved seat at a real table in Fredericton: a francophone who wants to be there, on purpose, and won't switch to English.">
-<meta property="og:title" content="La Table — Un·e francophone t'attend. Exprès.">
-<meta property="og:description" content="Une place réservée à une vraie table, à Fredericton. Un·e francophone qui veut être là, exprès. / A reserved seat at a real table in Fredericton, on purpose.">
+<title>Switche pas : fais ton épicerie en français à Fredericton</title>
+<meta name="description" content="Saturday mornings at the Boyce Market in Fredericton: do your groceries in French, in threes, with someone who won't switch to English on you. Free. / Le samedi matin au marché Boyce, on fait l'épicerie en français, à trois. Gratuit.">
+<meta property="og:title" content="Switche pas">
+<meta property="og:description" content="Le samedi matin au marché Boyce, à trois. Personne te répond en anglais. / Saturday groceries in French at the Boyce Market, Fredericton.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bilingua.app/">
-<meta property="og:image" content="https://bilingua.app/shots/1-title.png">
+<meta property="og:image" content="https://bilingua.app/partage.png">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-  :root {
-    --paper: #F8F4EC; --ink: #2A2118; --muted: #6E6357;
-    --acadie: #1F4FA8; --stella: #C89512;
-    --card: #FFFDF8; --line: #E3DACB; --soft: #F0EADD;
-    --navy: #1a2340; --navy2: #232f57; --cream: #f4ead2; --gold: #e8c04a;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper: #211913; --ink: #EFE7DA; --muted: #A79A8A; --acadie: #8FB0E8; --stella: #E0B93F; --card: #2A211A; --line: #3D332A; --soft: #2E251D; }
-  }
-  * { box-sizing: border-box; margin: 0; }
-  body {
-    background: var(--paper); color: var(--ink);
-    font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
-    font-size: 1.0625rem; line-height: 1.65;
-  }
-  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
-  h1, h2, h3 { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; line-height: 1.15; text-wrap: balance; }
-  p { margin-bottom: 1.1rem; }
-  a { color: var(--acadie); }
-
-  /* hero — paper-first, editorial, typographic */
-  .hero {
-    background: var(--paper); color: var(--ink); text-align: center;
-    padding: 4.6rem 1.25rem 2.8rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .hero .eyebrow-hero {
-    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
-    margin-bottom: 1.4rem;
-  }
-  .hero .promise {
-    font-size: clamp(2.1rem, 7.5vw, 4rem); letter-spacing: -0.01em; line-height: 1.08;
-    margin: 0 auto; max-width: 15em;
-  }
-  .hero .promise-sub { font-size: clamp(1.1rem, 3vw, 1.5rem); font-style: italic; color: var(--stella); margin: 1rem 0 0.3rem; }
-  .hero .promise-sub-en { font-size: 0.95rem; color: var(--muted); margin: 0; }
-  /* whisper of brand: the half-and-half divider, standalone + centered */
-  .moitie-wide { height: 3px; width: 8rem; margin: 1.9rem auto; border-radius: 2px;
-    background: linear-gradient(to right, var(--acadie) 50%, var(--stella) 50%); }
-  .play {
-    display: inline-block; margin: 0.4rem 0 0.5rem;
-    font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 1.2rem;
-    background: var(--gold); color: #201a08; text-decoration: none;
-    border: 3px solid #d0a72e; border-radius: 10px;
-    box-shadow: 0 6px 0 rgba(0,0,0,0.28);
-    padding: 0.85rem 2.4rem;
-  }
-  .play em { font-style: italic; font-weight: normal; font-size: 0.82em; opacity: 0.72; }
-  .play:hover { transform: translateY(-2px); box-shadow: 0 8px 0 rgba(0,0,0,0.28); }
-  .hero-secondary { font-size: 0.95rem; color: var(--muted); margin: 1rem 0 0.2rem; }
-  .hero-secondary a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
-  .hero-secondary em { font-style: italic; }
-  .hero-note-paper { font-size: 0.82rem; color: var(--muted); margin: 1.4rem 0 0; font-style: italic; }
-
-  /* dynamic "prochaine table" ribbon (only shows if a table exists) */
-  .next-ribbon { display: none; background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    text-align: center; padding: 0.6rem 1.25rem; font-size: 0.92rem; }
-  .next-ribbon.on { display: block; }
-  .next-ribbon a { color: var(--acadie); text-decoration: none; font-weight: bold; }
-  .next-ribbon .star { color: var(--stella); }
-
-  .ribbon { background: var(--navy); color: var(--cream); text-align: center; padding: 0.55rem 1.25rem 0.65rem; border-top: 1px solid var(--navy2); font-size: 0.95rem; }
-  .ribbon p { margin: 0; }
-  .ribbon .en { font-size: 0.78rem; font-style: italic; color: #8fa3cc; }
-
-  section { padding: 3.2rem 0 0.5rem; }
-  .eyebrow {
-    display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem;
-    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-    font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
-  }
-  .eyebrow .fr { font-style: italic; }
-  .moitie { flex: 1; height: 2px; min-width: 3rem; background: linear-gradient(to right, var(--acadie) 50%, var(--stella) 50%); border-radius: 1px; }
-  h2 { font-size: 1.7rem; margin-bottom: 0.4rem; }
-  .h2-en { font-style: italic; color: var(--muted); font-size: 1.05rem; margin-bottom: 1rem; }
-  .en-line { font-style: italic; color: var(--muted); }
-
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 1.6rem 0; }
-  .stat { background: var(--card); padding: 1.1rem 1rem; }
-  .stat .n { font-family: 'Iowan Old Style', Palatino, Georgia, serif; font-size: clamp(1.7rem, 4.5vw, 2.4rem); color: var(--acadie); line-height: 1; font-variant-numeric: tabular-nums; }
-  .stat .l { font-size: 0.82rem; color: var(--muted); margin-top: 0.45rem; line-height: 1.45; }
-  .stat .l .src { font-style: italic; }
-  .stat .l .en { display: block; margin-top: 0.35rem; font-style: italic; color: var(--muted); opacity: 0.85; }
-  @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } }
-
-  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; margin: 1.6rem 0; }
-  .shots figure { margin: 0; }
-  .shots img { width: 100%; border-radius: 8px; border: 3px solid var(--navy); image-rendering: pixelated; display: block; }
-  .shots figcaption { font-size: 0.78rem; color: var(--muted); margin-top: 0.4rem; text-align: center; font-style: italic; }
-
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.6rem 0; }
-  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } }
-  .step { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.2rem; }
-  .step .ico { font-size: 1.6rem; }
-  .step h3 { font-size: 1.05rem; margin: 0.4rem 0 0.3rem; }
-  .step h3 .en { font-style: italic; color: var(--muted); font-weight: normal; font-size: 0.85em; }
-  .step p { font-size: 0.9rem; color: var(--muted); margin: 0 0 0.5rem; }
-  .step p:last-child { margin-bottom: 0; }
-  .step p.en { font-style: italic; }
-
-  blockquote {
-    margin: 1.8rem 0; padding-left: 1.25rem; border-left: 3px solid var(--stella);
-    font-family: 'Iowan Old Style', Palatino, Georgia, serif; font-size: 1.25rem; line-height: 1.5;
-  }
-  blockquote .en { display: block; font-size: 0.85rem; font-style: italic; color: var(--muted); margin-top: 0.4rem; }
-  .concept-tag { display: inline-block; font-size: 0.68rem; font-family: ui-monospace, Menlo, monospace; letter-spacing: 0.1em; text-transform: uppercase; border: 1.5px solid var(--stella); color: var(--stella); border-radius: 999px; padding: 0.1rem 0.7rem; vertical-align: middle; margin-left: 0.5rem; }
-  .quiet-link { font-size: 0.9rem; }
-
-  /* the Hôte recruitment band — a distinct, soft background */
-  .soft-band { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 3rem; }
-  .soft-band section { padding-top: 2.6rem; padding-bottom: 2.6rem; }
-
-  /* the price / honesty split chips */
-  .split { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.2rem 0 0.6rem; }
-  .chip { flex: 1; min-width: 9rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px;
-    padding: 0.55rem 1rem; text-align: center; font-size: 0.92rem; }
-  .chip strong { color: var(--acadie); }
-  .split-en { font-size: 0.82rem; font-style: italic; color: var(--muted); margin: 0 0 1rem; }
-  .money-note { font-size: 0.85rem; color: var(--muted); font-style: italic; }
-  .money-note .en { display: block; margin-top: 0.3rem; opacity: 0.85; }
-
-  /* rehearsal room card */
-  .rehearsal { display: flex; gap: 1.3rem; align-items: center; background: var(--card); border: 1px solid var(--line);
-    border-radius: 12px; padding: 1.2rem 1.3rem; margin: 1.6rem 0; }
-  .rehearsal img { width: 220px; height: auto; flex: 0 0 220px; border-radius: 8px; border: 3px solid var(--navy); image-rendering: pixelated; display: block; }
-  .rehearsal h3 { font-size: 1.1rem; margin: 0 0 0.4rem; }
-  .rehearsal .en { font-style: italic; color: var(--muted); }
-  .rehearsal p { font-size: 0.92rem; margin-bottom: 0.5rem; }
-  @media (max-width: 560px) { .rehearsal { flex-direction: column; text-align: center; } .rehearsal img { width: 100%; height: auto; flex: none; } }
-
-  form { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.4rem 1.5rem; margin: 1.6rem 0; }
-  label { display: block; font-size: 0.85rem; color: var(--muted); margin: 0.9rem 0 0.25rem; font-family: ui-monospace, Menlo, monospace; letter-spacing: 0.05em; text-transform: uppercase; }
-  input[type="text"], input[type="email"], textarea {
-    width: 100%; font-family: inherit; font-size: 1rem; color: var(--ink);
-    background: var(--paper); border: 1.5px solid var(--line); border-radius: 8px; padding: 0.6rem 0.8rem;
-  }
-  textarea { min-height: 110px; resize: vertical; }
-  input:focus, textarea:focus { outline: 2px solid var(--acadie); border-color: var(--acadie); }
-  button[type="submit"] {
-    margin-top: 1.1rem; font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 1.05rem;
-    background: var(--acadie); color: var(--paper); border: none; border-radius: 8px; padding: 0.7rem 1.8rem; cursor: pointer;
-  }
-  button[type="submit"] em { font-style: italic; font-weight: normal; font-size: 0.85em; opacity: 0.85; }
-  button[type="submit"]:hover { opacity: 0.92; }
-  .hp { position: absolute; left: -9999px; }
-  .form-help { font-size: 0.82rem; color: var(--muted); }
-  .form-help.err { margin-top: 0.6rem; }
-
-  /* optional self-ID (parcours) radio group */
-  .parcours-group { border: none; padding: 0; margin: 0; }
-  .parcours-group legend { font-size: 0.85rem; color: var(--muted); margin: 0.9rem 0 0.35rem; font-family: ui-monospace, Menlo, monospace; letter-spacing: 0.05em; text-transform: uppercase; padding: 0; }
-  .parcours-group legend .opt-tag { text-transform: none; letter-spacing: 0; font-style: italic; }
-  .parcours { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
-  .parcours label { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; font-family: inherit; font-size: 0.95rem; text-transform: none; letter-spacing: 0; color: var(--ink); cursor: pointer; }
-  .parcours input[type="radio"] { width: auto; }
-  .parcours label span { color: var(--muted); font-style: italic; font-size: 0.85em; }
-  .parcours-note { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
-
-  /* safety line band */
-  .safety { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 3rem; }
-  .safety section { padding: 2.4rem 0; }
-  .safety p { margin-bottom: 0.5rem; }
-  .safety .en { font-style: italic; color: var(--muted); }
-
-  footer { margin-top: 0; padding: 2.2rem 0 3rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
-  footer p { margin-bottom: 0.6rem; }
-  footer .en { font-style: italic; }
-  footer .links a { color: var(--acadie); }
-</style>
+<meta name="theme-color" content="#97D6B7">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="type/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sp.css">
+<script src="sp.js"></script>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="eyebrow-hero">LA TABLE · FREDERICTON · 18+</div>
-    <h1 class="promise">« Un·e francophone t'attend. Exprès. »</h1>
-    <p class="promise-sub">« Iel ne switchera pas en anglais. »</p>
-    <p class="promise-sub-en">"A francophone is waiting for you. On purpose. They will not switch to English."</p>
-    <div class="moitie-wide" aria-hidden="true"></div>
-    <a class="play" href="rencontres.html">« Réserver une place » · <em>Reserve a seat</em></a>
-    <p class="hero-secondary"><a href="hote.html">Tu es francophone ? Devenir Hôte · <em>You're a francophone? Become a Host</em></a></p>
-    <p class="hero-note-paper">« Une place à une vraie table. Jamais une personne. » · A seat at a real table. Never a person.</p>
-  </div>
+<header class="haut marge">
+  <span>Fredericton</span>
+  <button class="lien toujours" type="button" data-anglais aria-pressed="false"><span lang="fr"><span class="toujours" lang="en">English</span></span><span lang="en"><span class="toujours" lang="fr">Français</span></span></button>
 </header>
 
-<!-- dynamic: filled by JS from the live backend (or rendezvous.json fallback); stays hidden if none -->
-<div class="next-ribbon" id="nextTable" role="status" aria-live="polite"></div>
-
-<div class="ribbon">
-  <p>Fredericton d'abord. Un café public, une heure fixe, 3 à 5 places.</p>
-  <p class="en">Fredericton first. A public café, a set hour, 3 to 5 seats.</p>
-</div>
-
-<div class="wrap">
-
-  <section>
-    <div class="eyebrow"><span>Le problème</span><span class="moitie"></span><span class="fr">The problem</span></div>
-    <h2>« Le français, tu l'as déjà. »</h2>
-    <p class="h2-en">You already have the French.</p>
-    <p>Douze ans d'immersion, et puis le silence. Le Nouveau-Brunswick apprend le français mieux que n'importe où au Canada — et ensuite ne le parle plus. L'écart n'a jamais été la compétence. C'est la permission.</p>
-    <p class="en-line">Twelve years of immersion, then silence. New Brunswick teaches French better than anywhere in Canada — and then stops speaking it. The gap was never skill. It's permission.</p>
-    <div class="stats">
-      <div class="stat">
-        <div class="n">37,3&nbsp;%</div>
-        <div class="l">des élèves anglophones du N.-B. passent par l'immersion française — le taux le plus élevé au Canada. <span class="src">(Statistique Canada, 2021)</span>
-          <span class="en">of NB's anglophone students go through French immersion — the highest rate in Canada. (Statistics Canada, 2021)</span></div>
-      </div>
-      <div class="stat">
-        <div class="n">~16&nbsp;%</div>
-        <div class="l">des anglophones du Nouveau-Brunswick tiennent vraiment une conversation dans les deux langues. <span class="src">(Recensement)</span>
-          <span class="en">of anglophone New Brunswickers can actually hold a conversation in both languages. (Census)</span></div>
-      </div>
-      <div class="stat">
-        <div class="n">~40&nbsp;%</div>
-        <div class="l">des adultes passés par l'immersion ne parlent plus le français conversationnel — à peine 60&nbsp;% le gardent. <span class="src">(Statistique Canada)</span>
-          <span class="en">of adults who went through immersion lose conversational French — barely 60% keep it. (Statistics Canada)</span></div>
-      </div>
-    </div>
-    <blockquote>« L'écart n'a jamais été le français. C'est la deuxième conversation. »
-      <span class="en">The gap was never French. It's the second conversation.</span></blockquote>
-    <p class="quiet-link"><a href="pourquoi.html">Voir les chiffres et leurs sources · <em>See the data and its sources →</em></a></p>
-  </section>
-
-  <section>
-    <div class="eyebrow"><span>Comment ça marche</span><span class="moitie"></span><span class="fr">How a table works</span></div>
-    <h2>« Trois choses, c'est tout. »</h2>
-    <p class="h2-en">Three things, that's all.</p>
-    <div class="steps">
-      <div class="step">
-        <span class="ico" aria-hidden="true">🪑</span>
-        <h3>Réserve une place <span class="en">/ Reserve a seat</span></h3>
-        <p>Tu choisis une table — un lieu public, une heure, un niveau bienvenu. Tu réserves une place, jamais une personne. Personne ne se fait rejeter par un café.</p>
-        <p class="en">You pick a table — a public place, an hour, a welcome-level. You reserve a seat, never a person. Nobody gets rejected by a café.</p>
-      </div>
-      <div class="step">
-        <span class="ico" aria-hidden="true">★</span>
-        <h3>Viens t'asseoir <span class="en">/ Show up</span></h3>
-        <p>La carte à l'étoile est déjà sur la table. Elle dit une chose : ici, on pratique — s'il vous plaît, ne changez pas de langue.</p>
-        <p class="en">The star card is already on the table. It says one thing: we're practicing here — please don't switch languages.</p>
-      </div>
-      <div class="step">
-        <span class="ico" aria-hidden="true">🗣️</span>
-        <h3>L'Hôte garde le français <span class="en">/ The Host keeps it in French</span></h3>
-        <p>Chaleureusement, à ton rythme. On te corrige seulement si tu le demandes — c'est toi qui règles le curseur.</p>
-        <p class="en">Warmly, at your pace. We correct you only if you ask — you set the dial.</p>
-      </div>
-    </div>
-  </section>
-
-</div><!-- /wrap -->
-
-<div class="soft-band">
-  <div class="wrap">
-    <section>
-      <div class="eyebrow"><span>Devenir Hôte</span><span class="moitie"></span><span class="fr">Become a Host</span></div>
-      <h2>« Tu es francophone ? Ta fluidité est un cadeau. »</h2>
-      <p class="h2-en">You're a francophone? Your fluency is a gift.</p>
-      <p>Un Hôte, c'est une personne francophone qui décide, exprès, de garder une table en français pour quelqu'un qui apprend — l'étoile ★, offerte volontairement. On bâtit la première promotion : petite, exprès. Ta patience vaut plus que ta pédagogie.</p>
-      <p class="en-line">A Host is a francophone who decides, on purpose, to keep a table in French for someone who's learning — the gold star ★, given willingly. We're building the first cohort: small, on purpose. Your patience matters more than your pedagogy.</p>
-      <p><a class="play" href="hote.html">« Devenir Hôte » · <em>Become a Host</em></a></p>
-    </section>
+<main>
+<section class="affiche marge">
+  <div>
+    <h1><span lang="fr">Fais ton épicerie en français.</span><span lang="en">Do your groceries in French.</span></h1>
+    <p class="dit"><span lang="fr">Le samedi matin, au marché Boyce. Une personne qui parle français, deux qui apprennent, une mission à faire ensemble. Personne te répond en anglais. C’est gratuit.</span><span lang="en">Saturday mornings at the Boyce Market. One person who speaks French, two who are learning, one errand to do together. Nobody answers you in English. It’s free.</span></p>
+    <a class="ruban grand" href="#qui"><span lang="fr">J’y vais</span><span lang="en">I’m going</span></a>
   </div>
-</div>
+  <div class="interrupteur">
+    <button class="plaque" type="button" data-f="on" aria-label="Interrupteur. Hold for English, let go for French."><svg viewBox="0 88 460 360" aria-hidden="true" focusable="false"><rect class="plate-shadow" x="129.0" y="109.0" width="212" height="336" rx="13"/><rect class="plate" x="124.0" y="100.0" width="212" height="336" rx="13"/><path class="plate-edge" d="M133.0 433.0H327.0Q334.0 432.0 334.0 425.0V112.0"/><rect class="slot" x="203" y="217" width="54" height="102" rx="5"/><circle class="screw" cx="230" cy="142" r="9.5"/><path class="screw-cut" d="M-7 0H7" transform="translate(230 142) rotate(34)"/><circle class="screw" cx="230" cy="394" r="9.5"/><path class="screw-cut" d="M-7 0H7" transform="translate(230 394) rotate(-71)"/><g class="f f-on"><path d="M211 284L208 206Q230 192 252 206L249 284Z" class="bat"/><path d="M208 206Q230 192 252 206L250 220Q230 208 210 220Z" class="bat-tip"/><path class="tape-shadow" d="M14.0 172.3L11.0 172.0L12.1 175.7L8.3 183.1L7.9 188.6L14.4 196.5L12.1 203.6L13.8 209.8L11.3 213.9L14.7 221.0L8.8 227.6L7.5 235.3L10.4 239.9L9.4 247.6L10.6 251.1L14.6 256.0L23.0 256.6L32.0 256.4L41.0 256.3L50.0 256.1L59.0 255.9L68.0 255.7L77.0 255.5L86.0 255.4L95.0 255.2L104.0 255.1L113.0 255.0L122.0 255.0L131.0 255.0L140.0 255.0L149.0 255.1L158.0 255.2L167.0 255.3L176.0 255.5L185.0 255.7L194.0 255.8L203.0 256.0L212.0 256.2L221.0 256.4L230.0 256.6L239.0 256.7L248.0 256.8L257.0 256.9L266.0 257.0L275.0 257.0L284.0 257.0L293.0 256.9L302.0 256.8L311.0 256.7L320.0 256.6L329.0 256.4L338.0 256.2L347.0 256.0L356.0 255.9L365.0 255.7L374.0 255.5L383.0 255.3L392.0 255.2L401.0 255.1L410.0 255.0L419.0 255.0L428.0 255.0L437.0 255.0L446.0 255.1L448.5 256.0L445.8 252.5L452.0 245.3L451.6 240.5L446.5 234.5L445.4 230.1L449.2 224.2L451.8 217.3L450.1 212.8L446.3 205.2L448.6 199.1L451.4 191.7L450.9 187.7L447.8 183.9L446.1 176.2L448.0 172.0L437.0 172.8L428.0 172.7L419.0 172.6L410.0 172.5L401.0 172.3L392.0 172.2L383.0 172.0L374.0 171.8L365.0 171.7L356.0 171.5L347.0 171.4L338.0 171.3L329.0 171.1L320.0 171.1L311.0 171.0L302.0 170.9L293.0 170.9L284.0 170.9L275.0 170.9L266.0 171.0L257.0 171.0L248.0 171.1L239.0 171.2L230.0 171.4L221.0 171.5L212.0 171.6L203.0 171.8L194.0 172.0L185.0 172.1L176.0 172.3L167.0 172.4L158.0 172.6L149.0 172.7L140.0 172.8L131.0 172.9L122.0 173.0L113.0 173.1L104.0 173.1L95.0 173.1L86.0 173.1L77.0 173.0L68.0 173.0L59.0 172.9L50.0 172.8L41.0 172.7L32.0 172.6L23.0 172.4Z" transform="translate(3 6)"/><path class="tape" d="M14.0 172.3L11.0 172.0L12.1 175.7L8.3 183.1L7.9 188.6L14.4 196.5L12.1 203.6L13.8 209.8L11.3 213.9L14.7 221.0L8.8 227.6L7.5 235.3L10.4 239.9L9.4 247.6L10.6 251.1L14.6 256.0L23.0 256.6L32.0 256.4L41.0 256.3L50.0 256.1L59.0 255.9L68.0 255.7L77.0 255.5L86.0 255.4L95.0 255.2L104.0 255.1L113.0 255.0L122.0 255.0L131.0 255.0L140.0 255.0L149.0 255.1L158.0 255.2L167.0 255.3L176.0 255.5L185.0 255.7L194.0 255.8L203.0 256.0L212.0 256.2L221.0 256.4L230.0 256.6L239.0 256.7L248.0 256.8L257.0 256.9L266.0 257.0L275.0 257.0L284.0 257.0L293.0 256.9L302.0 256.8L311.0 256.7L320.0 256.6L329.0 256.4L338.0 256.2L347.0 256.0L356.0 255.9L365.0 255.7L374.0 255.5L383.0 255.3L392.0 255.2L401.0 255.1L410.0 255.0L419.0 255.0L428.0 255.0L437.0 255.0L446.0 255.1L448.5 256.0L445.8 252.5L452.0 245.3L451.6 240.5L446.5 234.5L445.4 230.1L449.2 224.2L451.8 217.3L450.1 212.8L446.3 205.2L448.6 199.1L451.4 191.7L450.9 187.7L447.8 183.9L446.1 176.2L448.0 172.0L437.0 172.8L428.0 172.7L419.0 172.6L410.0 172.5L401.0 172.3L392.0 172.2L383.0 172.0L374.0 171.8L365.0 171.7L356.0 171.5L347.0 171.4L338.0 171.3L329.0 171.1L320.0 171.1L311.0 171.0L302.0 170.9L293.0 170.9L284.0 170.9L275.0 170.9L266.0 171.0L257.0 171.0L248.0 171.1L239.0 171.2L230.0 171.4L221.0 171.5L212.0 171.6L203.0 171.8L194.0 172.0L185.0 172.1L176.0 172.3L167.0 172.4L158.0 172.6L149.0 172.7L140.0 172.8L131.0 172.9L122.0 173.0L113.0 173.1L104.0 173.1L95.0 173.1L86.0 173.1L77.0 173.0L68.0 173.0L59.0 172.9L50.0 172.8L41.0 172.7L32.0 172.6L23.0 172.4Z"/><path class="bump" d="M204 174.0Q199 214.0 205 253.0M257 174.0Q262 214.0 256 253.0"/><path class="crease" d="M47.0 175.0L47.9 183.4L49.2 195.4L50.3 208.5L50.1 219.9L48.1 229.8L44.8 239.3L41.4 247.3L39.1 253.0M101.0 175.0L101.6 182.9L102.4 194.3L103.1 206.8L103.4 218.0L103.1 228.1L102.3 238.2L101.5 246.9L100.9 253.0M173.0 175.0L173.3 181.8L173.7 191.5L174.1 202.4L174.3 212.9L174.2 223.7L174.0 235.3L173.7 245.7L173.5 253.0M291.0 175.0L291.0 180.8L291.0 189.1L290.8 198.8L290.1 208.8L288.6 220.2L286.4 233.0L284.2 244.8L282.8 253.0M352.0 175.0L351.2 182.0L350.0 192.1L348.7 203.3L347.5 214.0L346.5 224.7L345.5 235.9L344.6 246.0L344.0 253.0M418.0 175.0L416.9 183.2L415.4 195.0L413.9 207.9L413.1 219.2L413.3 229.2L414.2 238.9L415.2 247.2L415.9 253.0"/><path class="ink" fill-rule="evenodd" d="M170.4 200.6L172.1 200.9L178.5 200.6L183.0 198.9L184.4 197.4L184.8 196.4L184.9 195.3L184.3 193.2L183.7 192.3L181.9 191.3L170.1 191.5L168.0 191.9L166.6 190.6L163.9 189.9L161.2 190.7L159.7 192.2L157.4 192.2L150.1 193.4L148.2 193.0L145.8 193.4L143.7 194.7L142.5 197.0L142.6 199.6L143.1 200.9L143.8 201.9L146.0 203.1L147.2 203.3L155.3 201.7L158.8 201.7L158.5 204.5L158.6 211.0L157.9 219.6L158.0 225.1L157.4 228.5L157.5 231.7L157.0 237.1L157.4 241.7L157.2 243.5L157.3 244.8L158.5 246.9L160.5 248.0L161.7 248.2L163.9 247.5L164.8 246.7L165.9 244.5L166.6 239.6L166.5 234.9L167.2 231.4L166.8 228.4L167.4 222.0L167.3 217.2L168.2 210.8L168.4 202.5L168.6 201.1ZM186.4 201.8L183.3 210.9L183.0 214.6L183.6 221.4L184.9 227.4L186.3 229.9L186.9 232.3L190.8 237.1L193.9 239.3L196.7 240.7L201.4 242.2L203.7 242.4L206.4 241.8L210.4 240.3L219.0 231.9L220.3 230.0L220.8 228.3L222.0 237.4L222.6 238.8L222.8 241.0L223.3 242.1L224.9 243.8L227.1 244.4L228.3 244.2L229.3 243.7L230.9 241.9L231.4 239.6L231.1 233.5L230.5 229.3L229.8 227.2L229.3 220.4L231.6 220.1L233.6 220.3L236.9 219.5L245.8 219.1L247.5 219.0L247.6 221.4L248.2 223.5L248.5 231.8L249.6 238.7L250.0 239.8L251.6 241.4L253.7 242.0L255.8 241.3L257.3 239.6L257.7 238.5L258.1 233.9L257.7 225.7L256.6 215.0L256.7 206.4L257.0 203.7L256.8 197.0L257.1 194.3L256.8 191.8L256.3 190.5L254.4 188.5L251.9 187.9L250.6 188.1L248.3 189.5L247.1 192.0L246.8 194.6L247.3 197.3L247.4 210.0L236.8 210.3L232.8 211.0L228.7 211.2L228.5 203.9L228.4 196.6L228.9 194.1L228.5 191.0L227.2 188.6L224.9 187.3L223.6 187.1L221.0 187.9L219.2 190.0L218.6 192.7L219.1 196.4L214.2 191.0L208.4 187.0L204.4 186.1L203.3 186.3L199.0 188.1L195.9 191.0L193.4 192.7L189.1 197.4ZM218.6 223.5L216.3 222.9L214.1 223.6L205.0 231.8L202.5 233.1L199.9 233.0L198.0 232.3L195.2 229.1L193.3 224.4L192.3 218.2L192.7 213.8L193.5 211.8L193.7 209.9L194.3 208.9L195.0 206.7L197.2 203.0L202.6 197.7L205.8 195.6L207.0 195.4L207.4 195.7L209.7 199.2L211.4 200.5L212.0 202.3L212.7 203.3L214.4 204.6L216.6 205.1L219.0 204.3L219.2 216.4L219.9 219.8L219.9 221.9L220.5 225.9L219.5 224.2ZM41.2 202.3L40.7 203.6L40.5 206.2L40.6 210.2L42.2 213.8L44.3 216.7L47.1 219.0L48.6 219.5L49.8 220.6L52.4 221.1L57.5 223.2L58.2 224.1L61.9 226.9L64.3 229.8L62.8 234.7L60.4 237.6L59.1 238.6L57.4 239.0L55.9 238.8L49.8 236.9L47.6 235.8L43.7 235.0L41.8 235.6L40.5 237.1L40.0 239.1L40.5 241.1L41.9 242.6L45.7 244.2L56.2 247.6L61.1 247.9L64.8 246.7L68.5 243.6L71.4 239.8L73.5 233.3L73.7 230.5L73.3 228.2L70.7 223.8L64.0 218.0L58.8 214.7L56.5 214.1L54.5 213.0L53.0 212.9L51.5 212.0L50.7 211.1L49.9 208.2L50.3 206.8L51.9 204.9L54.2 203.3L58.9 201.6L60.8 202.2L67.7 209.5L68.7 210.0L70.9 209.9L72.8 208.7L73.8 206.6L73.8 204.2L73.0 202.2L72.3 201.2L67.9 198.3L66.8 197.0L63.3 194.4L59.7 192.6L57.0 192.4L51.1 194.1L46.6 196.5L44.3 198.4ZM75.4 201.5L78.5 210.9L81.3 221.8L84.5 232.6L85.0 236.0L86.3 240.0L85.7 243.4L85.9 244.8L87.3 247.3L88.4 248.2L91.0 248.9L93.6 248.1L95.5 245.9L96.4 243.4L96.5 241.3L97.9 235.3L100.5 227.7L102.1 223.9L104.3 230.8L106.5 237.6L106.8 239.7L108.7 246.1L110.7 248.1L113.3 248.8L115.9 248.0L117.0 247.1L117.8 245.9L119.0 242.8L118.9 240.1L121.7 230.6L124.4 221.2L126.8 211.8L129.1 202.4L129.9 197.0L130.4 200.1L129.9 202.3L129.8 210.9L129.7 219.5L130.2 225.6L130.1 234.4L130.6 237.7L130.9 244.8L132.1 246.9L134.1 248.1L136.4 248.0L138.4 246.7L139.1 245.7L139.7 243.3L139.9 237.3L139.2 228.5L139.3 219.3L139.5 212.0L139.8 204.7L139.5 202.2L140.2 196.1L139.4 193.4L137.6 191.4L135.0 190.8L133.7 191.0L131.5 192.5L130.4 194.4L129.8 192.0L128.1 190.3L125.9 189.7L123.7 190.4L122.8 191.2L122.1 192.2L120.1 197.3L118.4 204.9L116.7 212.5L115.5 216.0L114.6 221.4L112.6 227.8L111.5 224.2L111.2 221.6L109.9 218.8L107.2 210.5L107.1 207.8L105.9 205.7L104.4 204.5L103.2 204.0L100.7 204.1L99.6 204.7L97.8 206.6L97.2 209.4L95.1 215.1L94.1 216.7L91.6 224.3L89.5 217.1L87.5 209.9L85.4 202.6L84.6 196.6L83.3 194.2L81.0 192.9L79.7 192.8L77.2 193.6L76.2 194.4L75.0 196.9L74.8 198.3ZM268.6 197.5L282.4 197.3L284.7 196.5L287.3 196.2L288.9 195.5L290.2 193.9L290.7 191.8L290.6 190.8L290.2 189.8L288.7 188.3L284.9 187.5L280.9 188.1L276.2 187.9L268.5 188.6L265.4 187.3L264.1 187.2L261.6 187.9L259.8 190.0L258.9 192.8L258.7 194.3L259.3 196.9L259.3 206.2L259.2 215.6L260.0 225.4L260.8 235.1L260.2 237.8L260.8 240.3L262.6 242.1L266.0 242.8L267.1 242.7L268.6 241.7L272.1 241.8L274.3 241.2L280.3 240.4L283.5 240.4L285.8 239.9L288.2 240.3L292.8 239.0L293.6 238.3L294.6 236.4L294.6 234.2L293.5 232.3L290.7 230.7L286.8 230.6L277.7 231.8L273.5 231.8L270.0 232.4L268.8 218.4L273.3 217.5L278.9 217.4L282.0 217.9L285.7 217.7L287.4 216.6L288.0 215.7L288.4 213.6L288.3 212.5L287.3 210.7L284.0 208.8L280.0 208.7L276.6 208.1L274.7 208.5L273.1 208.2L268.9 208.6ZM323.6 220.8L328.3 220.2L330.8 220.6L336.0 219.4L341.5 216.5L342.5 215.7L346.7 209.8L347.2 208.5L348.8 203.2L348.9 201.8L348.5 199.0L346.6 195.8L344.4 193.3L341.4 190.7L335.6 187.2L333.1 186.1L328.5 185.3L323.6 186.4L321.3 187.2L319.6 186.3L316.9 186.4L315.7 187.0L313.8 189.1L312.9 193.3L313.1 194.7L314.4 198.0L314.2 202.6L314.8 213.9L314.1 225.3L313.5 227.7L312.9 234.2L313.1 236.0L312.9 237.9L313.5 240.2L315.1 241.9L317.3 242.5L318.5 242.3L319.5 241.8L321.1 240.0L322.0 237.4L322.7 232.9L323.5 226.0ZM332.7 195.0L336.6 196.9L338.6 199.1L339.4 200.8L338.0 204.7L335.3 208.5L332.5 210.4L330.0 211.4L324.3 211.5L323.9 208.3L323.4 196.6L327.9 195.0L330.8 194.5ZM377.5 223.3L381.7 235.7L384.0 240.2L385.9 241.3L386.9 241.4L388.0 241.2L389.8 240.1L390.8 238.1L390.4 234.2L388.1 226.6L385.6 220.2L385.3 217.1L384.9 216.0L383.6 214.7L381.0 208.3L380.6 204.9L377.8 198.1L374.2 184.9L373.7 183.6L371.9 181.8L369.5 181.1L368.2 181.3L367.1 181.9L365.3 183.8L364.7 186.5L363.4 188.7L358.0 201.0L355.7 207.9L354.2 210.4L353.1 215.0L349.1 227.1L348.5 230.4L345.9 236.3L346.0 239.3L346.5 240.7L348.5 242.7L351.3 243.4L353.9 242.6L355.8 240.4L356.9 237.5L357.0 234.8L358.7 229.6L359.2 227.0L362.9 225.4L365.7 225.0L367.5 224.0L371.9 223.3L375.9 223.0ZM369.3 200.6L370.9 204.6L373.8 214.0L370.1 214.1L367.8 214.8L364.3 215.0L363.0 215.5L366.7 206.1ZM395.1 188.8L392.7 193.1L392.2 196.1L393.6 203.7L396.2 208.9L397.8 210.6L399.0 211.1L401.3 212.9L407.6 215.5L409.7 216.9L414.9 221.7L415.8 223.5L414.8 226.4L413.5 228.4L410.3 231.9L409.1 232.4L402.8 230.5L398.1 228.2L394.4 227.3L392.6 227.9L391.4 229.3L390.9 231.3L391.0 232.3L392.0 234.0L392.8 234.6L394.3 235.1L395.3 235.9L404.6 240.2L409.9 241.6L414.0 241.0L418.9 237.4L421.4 234.6L423.2 231.0L425.3 225.0L425.2 222.3L423.5 218.9L420.9 215.6L418.6 214.4L413.7 210.1L406.6 206.0L404.9 205.5L403.7 204.3L402.3 201.2L401.7 197.8L402.2 196.0L402.7 195.3L407.7 192.9L412.5 192.4L414.3 193.2L415.2 194.6L416.7 195.7L417.9 197.7L418.8 198.4L422.0 199.4L423.0 199.2L424.9 198.0L425.9 196.0L425.8 193.7L424.7 191.8L420.5 188.4L418.8 186.6L415.9 185.2L414.8 184.3L412.3 183.7L410.1 183.4L406.4 183.7L402.0 184.9L400.0 186.0L397.4 186.8Z"/></g><g class="f f-off"><path d="M211 252L207 332Q230 348 253 332L249 252Z" class="bat"/><path d="M207 332Q230 348 253 332L251 318Q230 331 209 318Z" class="bat-tip"/><path class="tape-shadow" d="M14.0 172.3L11.0 172.0L12.1 175.8L8.3 183.1L7.9 188.6L14.4 196.5L12.1 203.6L13.8 209.8L11.3 213.9L14.7 221.0L8.8 227.6L7.5 235.3L10.4 239.9L9.4 247.6L10.6 251.1L14.6 256.0L23.0 256.6L32.0 256.5L41.0 256.4L50.0 256.3L59.0 256.2L68.0 256.3L77.0 256.5L86.0 256.9L95.0 257.7L104.0 258.9L113.0 260.7L122.0 263.2L131.0 266.6L140.0 270.8L149.0 276.0L158.0 282.1L167.0 288.9L176.0 296.2L185.0 303.5L194.0 310.5L203.0 316.7L212.0 321.6L221.0 324.7L230.0 325.9L239.0 325.1L248.0 322.2L257.0 317.7L266.0 311.7L275.0 304.9L284.0 297.7L293.0 290.5L302.0 283.8L311.0 277.7L320.0 272.4L329.0 268.0L338.0 264.5L347.0 261.7L356.0 259.7L365.0 258.1L374.0 257.1L383.0 256.3L392.0 255.8L401.0 255.4L410.0 255.2L419.0 255.1L428.0 255.1L437.0 255.1L446.0 255.1L448.5 256.0L445.8 252.5L452.0 245.3L451.6 240.5L446.5 234.6L445.4 230.1L449.2 224.2L451.8 217.3L450.1 212.8L446.3 205.2L448.6 199.2L451.4 191.8L450.9 187.7L447.8 183.9L446.1 176.3L448.0 172.0L437.0 172.9L428.0 172.8L419.0 172.7L410.0 172.6L401.0 172.6L392.0 172.7L383.0 172.9L374.0 173.3L365.0 173.9L356.0 175.0L347.0 176.5L338.0 178.7L329.0 181.6L320.0 185.3L311.0 189.9L302.0 195.2L293.0 201.2L284.0 207.7L275.0 214.2L266.0 220.4L257.0 225.9L248.0 230.2L239.0 232.9L230.0 234.0L221.0 233.2L212.0 230.7L203.0 226.7L194.0 221.4L185.0 215.4L176.0 209.1L167.0 202.8L158.0 196.9L149.0 191.6L140.0 187.1L131.0 183.4L122.0 180.5L113.0 178.2L104.0 176.5L95.0 175.4L86.0 174.5L77.0 173.9L68.0 173.5L59.0 173.2L50.0 173.0L41.0 172.8L32.0 172.6L23.0 172.4Z" transform="translate(3 6)"/><path class="tape" d="M14.0 172.3L11.0 172.0L12.1 175.8L8.3 183.1L7.9 188.6L14.4 196.5L12.1 203.6L13.8 209.8L11.3 213.9L14.7 221.0L8.8 227.6L7.5 235.3L10.4 239.9L9.4 247.6L10.6 251.1L14.6 256.0L23.0 256.6L32.0 256.5L41.0 256.4L50.0 256.3L59.0 256.2L68.0 256.3L77.0 256.5L86.0 256.9L95.0 257.7L104.0 258.9L113.0 260.7L122.0 263.2L131.0 266.6L140.0 270.8L149.0 276.0L158.0 282.1L167.0 288.9L176.0 296.2L185.0 303.5L194.0 310.5L203.0 316.7L212.0 321.6L221.0 324.7L230.0 325.9L239.0 325.1L248.0 322.2L257.0 317.7L266.0 311.7L275.0 304.9L284.0 297.7L293.0 290.5L302.0 283.8L311.0 277.7L320.0 272.4L329.0 268.0L338.0 264.5L347.0 261.7L356.0 259.7L365.0 258.1L374.0 257.1L383.0 256.3L392.0 255.8L401.0 255.4L410.0 255.2L419.0 255.1L428.0 255.1L437.0 255.1L446.0 255.1L448.5 256.0L445.8 252.5L452.0 245.3L451.6 240.5L446.5 234.6L445.4 230.1L449.2 224.2L451.8 217.3L450.1 212.8L446.3 205.2L448.6 199.2L451.4 191.8L450.9 187.7L447.8 183.9L446.1 176.3L448.0 172.0L437.0 172.9L428.0 172.8L419.0 172.7L410.0 172.6L401.0 172.6L392.0 172.7L383.0 172.9L374.0 173.3L365.0 173.9L356.0 175.0L347.0 176.5L338.0 178.7L329.0 181.6L320.0 185.3L311.0 189.9L302.0 195.2L293.0 201.2L284.0 207.7L275.0 214.2L266.0 220.4L257.0 225.9L248.0 230.2L239.0 232.9L230.0 234.0L221.0 233.2L212.0 230.7L203.0 226.7L194.0 221.4L185.0 215.4L176.0 209.1L167.0 202.8L158.0 196.9L149.0 191.6L140.0 187.1L131.0 183.4L122.0 180.5L113.0 178.2L104.0 176.5L95.0 175.4L86.0 174.5L77.0 173.9L68.0 173.5L59.0 173.2L50.0 173.0L41.0 172.8L32.0 172.6L23.0 172.4Z"/><path class="bump" d="M204 240.0Q199 280.0 205 319.0M257 240.0Q262 280.0 256 319.0"/><path class="crease" d="M47.0 175.1L47.9 183.5L49.2 195.6L50.3 208.7L50.1 220.1L48.1 230.0L44.8 239.4L41.4 247.4L39.1 253.1M101.0 178.0L101.6 186.0L102.4 197.6L103.1 210.2L103.4 221.5L103.1 231.6L102.3 241.6L101.5 250.2L100.9 256.3M173.0 209.8L173.3 217.0L173.7 227.5L174.1 239.2L174.3 250.3L174.2 261.6L174.0 273.5L173.7 284.1L173.5 291.5M291.0 206.9L291.0 213.0L291.0 221.6L290.8 231.8L290.1 242.7L288.6 255.7L286.4 270.8L284.2 284.8L282.8 294.5M352.0 179.2L351.2 186.4L350.0 196.7L348.7 208.3L347.5 219.3L346.5 230.3L345.5 241.9L344.6 252.2L344.0 259.4M418.0 175.1L416.9 183.3L415.4 195.1L413.9 208.0L413.1 219.4L413.3 229.3L414.2 239.0L415.2 247.3L415.9 253.1"/><path class="ink" fill-rule="evenodd" d="M170.4 234.6L172.1 236.1L178.5 240.5L183.0 242.2L184.4 241.6L184.8 240.8L184.9 239.7L184.3 237.1L183.7 235.8L181.9 233.4L170.1 224.9L168.0 223.7L166.6 221.4L163.9 218.7L161.2 217.8L159.7 218.3L157.4 216.7L150.1 213.4L148.2 212.0L145.8 211.0L143.7 211.3L142.5 213.0L142.6 215.7L143.1 217.2L143.8 218.6L146.0 221.1L147.2 221.9L155.3 225.1L158.8 227.5L158.5 230.2L158.6 236.9L157.9 245.3L158.0 251.0L157.4 254.1L157.5 257.5L157.0 262.7L157.4 267.8L157.2 269.5L157.3 270.9L158.5 273.9L160.5 276.5L161.7 277.5L163.9 278.4L164.8 278.2L165.9 276.8L166.6 272.3L166.5 267.3L167.2 264.2L166.8 260.7L167.4 254.6L167.3 249.5L168.2 243.5L168.4 235.1L168.6 233.8ZM186.4 247.8L183.3 255.1L183.0 258.8L183.6 266.3L184.9 273.7L186.3 277.4L186.9 280.3L190.8 288.3L193.9 292.9L196.7 296.3L201.4 301.0L203.7 302.5L206.4 303.4L210.4 303.7L219.0 297.8L220.3 296.1L220.8 294.4L222.0 304.4L222.6 306.1L222.8 308.5L223.3 309.8L224.9 311.9L227.1 312.7L228.3 312.6L229.3 312.1L230.9 310.1L231.4 307.5L231.1 301.0L230.5 296.5L229.8 294.3L229.3 286.9L231.6 286.6L233.6 286.6L236.9 285.3L245.8 282.5L247.5 281.8L247.6 284.3L248.2 286.4L248.5 295.2L249.6 302.0L250.0 303.0L251.6 304.0L253.7 303.5L255.8 301.6L257.3 298.9L257.7 297.5L258.1 292.4L257.7 283.9L256.6 273.1L256.7 263.9L257.0 260.8L256.8 253.7L257.1 250.7L256.8 248.1L256.3 247.0L254.4 245.9L251.9 246.5L250.6 247.3L248.3 249.8L247.1 252.9L246.8 255.8L247.3 258.5L247.4 272.2L236.8 275.4L232.8 276.7L228.7 277.0L228.5 269.1L228.4 261.2L228.9 258.5L228.5 255.2L227.2 252.5L224.9 250.9L223.6 250.5L221.0 250.9L219.2 252.7L218.6 255.5L219.1 259.6L214.2 252.3L208.4 245.6L204.4 242.7L203.3 242.3L199.0 241.8L195.9 242.9L193.4 243.1L189.1 245.0ZM218.6 288.6L216.3 287.3L214.1 287.3L205.0 291.9L202.5 291.9L199.9 290.2L198.0 288.2L195.2 283.0L193.3 276.6L192.3 269.4L192.7 265.0L193.5 263.4L193.7 261.5L194.3 260.9L195.0 259.0L197.2 256.5L202.6 254.1L205.8 253.6L207.0 254.0L207.4 254.6L209.7 259.3L211.4 261.5L212.0 263.7L212.7 265.0L214.4 267.0L216.6 268.3L219.0 268.1L219.2 281.2L219.9 285.0L219.9 287.3L220.5 291.7L219.5 289.7ZM41.2 202.4L40.7 203.7L40.5 206.3L40.6 210.3L42.2 213.9L44.3 216.9L47.1 219.2L48.6 219.7L49.8 220.7L52.4 221.3L57.5 223.5L58.2 224.4L61.9 227.3L64.3 230.2L62.8 235.1L60.4 238.0L59.1 238.9L57.4 239.3L55.9 239.0L49.8 237.0L47.6 236.0L43.7 235.1L41.8 235.7L40.5 237.2L40.0 239.2L40.5 241.2L41.9 242.7L45.7 244.3L56.2 247.9L61.1 248.2L64.8 247.1L68.5 244.1L71.4 240.5L73.5 234.0L73.7 231.3L73.3 228.9L70.7 224.5L64.0 218.4L58.8 215.0L56.5 214.4L54.5 213.3L53.0 213.1L51.5 212.2L50.7 211.2L49.9 208.4L50.3 207.0L51.9 205.1L54.2 203.5L58.9 201.9L60.8 202.6L67.7 210.1L68.7 210.5L70.9 210.6L72.8 209.4L73.8 207.3L73.8 205.0L73.0 202.9L72.3 201.9L67.9 198.8L66.8 197.5L63.3 194.8L59.7 192.9L57.0 192.7L51.1 194.3L46.6 196.6L44.3 198.5ZM75.4 202.3L78.5 211.9L81.3 223.0L84.5 234.1L85.0 237.4L86.3 241.5L85.7 244.9L85.9 246.4L87.3 249.0L88.4 250.0L91.0 250.9L93.6 250.4L95.5 248.5L96.4 246.0L96.5 243.9L97.9 238.1L100.5 230.8L102.1 227.3L104.3 234.5L106.5 241.8L106.8 244.0L108.7 250.8L110.7 253.2L113.3 254.5L115.9 254.4L117.0 253.7L117.8 252.7L119.0 250.0L118.9 247.3L121.7 238.5L124.4 229.9L126.8 221.2L129.1 212.6L129.9 207.4L130.4 210.7L129.9 212.8L129.8 221.5L129.7 230.1L130.2 236.5L130.1 245.4L130.6 248.8L130.9 256.1L132.1 258.8L134.1 260.9L136.4 261.9L138.4 261.6L139.1 260.9L139.7 258.7L139.9 252.6L139.2 243.4L139.3 234.0L139.5 226.8L139.8 219.5L139.5 216.8L140.2 210.9L139.4 207.8L137.6 204.9L135.0 203.1L133.7 202.8L131.5 203.4L130.4 205.0L129.8 202.2L128.1 199.9L125.9 198.5L123.7 198.5L122.8 199.0L122.1 199.8L120.1 204.4L118.4 211.6L116.7 218.8L115.5 222.0L114.6 227.2L112.6 233.2L111.5 229.3L111.2 226.7L109.9 223.6L107.2 214.6L107.1 212.0L105.9 209.6L104.4 208.2L103.2 207.5L100.7 207.2L99.6 207.6L97.8 209.3L97.2 212.0L95.1 217.4L94.1 219.0L91.6 226.3L89.5 218.9L87.5 211.5L85.4 204.1L84.6 198.0L83.3 195.5L81.0 194.0L79.7 193.8L77.2 194.5L76.2 195.3L75.0 197.7L74.8 199.1ZM268.6 246.9L282.4 236.5L284.7 233.9L287.3 231.7L288.9 229.8L290.2 227.1L290.7 224.6L290.6 223.6L290.2 222.9L288.7 222.4L284.9 224.4L280.9 227.9L276.2 231.2L268.5 237.4L265.4 238.1L264.1 238.8L261.6 241.2L259.8 244.5L258.9 248.1L258.7 249.8L259.3 252.2L259.3 262.2L259.2 272.2L260.0 282.1L260.8 292.0L260.2 295.3L260.8 297.5L262.6 298.3L266.0 296.8L267.1 295.8L268.6 293.7L272.1 291.1L274.3 288.8L280.3 283.3L283.5 280.8L285.8 278.5L288.2 276.9L292.8 272.1L293.6 270.7L294.6 268.0L294.6 265.7L293.5 264.5L290.7 265.1L286.8 267.9L277.7 276.3L273.5 279.5L270.0 282.7L268.8 268.8L273.3 264.5L278.9 260.2L282.0 258.3L285.7 255.3L287.4 252.9L288.0 251.5L288.4 248.9L288.3 247.9L287.3 246.8L284.0 247.3L280.0 250.2L276.6 252.1L274.7 254.0L273.1 254.9L268.9 258.3ZM323.6 234.2L328.3 231.6L330.8 231.0L336.0 228.0L341.5 223.4L342.5 222.2L346.7 215.2L347.2 213.8L348.8 208.1L348.9 206.8L348.5 204.0L346.6 201.2L344.4 199.2L341.4 197.3L335.6 195.6L333.1 195.3L328.5 196.1L323.6 199.2L321.3 201.2L319.6 201.1L316.9 202.5L315.7 203.7L313.8 206.8L312.9 211.7L313.1 213.0L314.4 215.7L314.2 220.4L314.8 231.7L314.1 243.7L313.5 246.4L312.9 253.5L313.1 255.2L312.9 257.2L313.5 259.3L315.1 260.1L317.3 259.4L318.5 258.6L319.5 257.6L321.1 255.0L322.0 251.9L322.7 247.0L323.5 239.5ZM332.7 204.4L336.6 205.0L338.6 206.6L339.4 208.1L338.0 212.4L335.3 217.1L332.5 220.1L330.0 221.9L324.3 224.4L323.9 221.4L323.4 209.7L327.9 206.2L330.8 204.5ZM377.5 224.6L381.7 236.7L384.0 241.1L385.9 242.1L386.9 242.2L388.0 242.0L389.8 240.7L390.8 238.7L390.4 234.8L388.1 227.3L385.6 221.0L385.3 217.9L384.9 216.8L383.6 215.5L381.0 209.3L380.6 206.0L377.8 199.3L374.2 186.3L373.7 185.1L371.9 183.4L369.5 182.9L368.2 183.3L367.1 183.9L365.3 186.1L364.7 188.8L363.4 191.2L358.0 204.3L355.7 211.6L354.2 214.4L353.1 219.1L349.1 232.1L348.5 235.6L345.9 242.1L346.0 245.1L346.5 246.4L348.5 248.0L351.3 248.1L353.9 246.7L355.8 244.2L356.9 241.1L357.0 238.3L358.7 232.9L359.2 230.2L362.9 228.1L365.7 227.3L367.5 226.2L371.9 225.0L375.9 224.4ZM369.3 202.5L370.9 206.4L373.8 215.5L370.1 216.0L367.8 216.9L364.3 217.5L363.0 218.2L366.7 208.3ZM395.1 189.2L392.7 193.6L392.2 196.6L393.6 204.2L396.2 209.4L397.8 211.0L399.0 211.5L401.3 213.2L407.6 215.7L409.7 217.1L414.9 221.8L415.8 223.7L414.8 226.6L413.5 228.6L410.3 232.1L409.1 232.6L402.8 230.8L398.1 228.6L394.4 227.8L392.6 228.4L391.4 229.9L390.9 231.9L391.0 232.9L392.0 234.6L392.8 235.2L394.3 235.6L395.3 236.3L404.6 240.5L409.9 241.7L414.0 241.1L418.9 237.5L421.4 234.7L423.2 231.0L425.3 225.0L425.2 222.4L423.5 218.9L420.9 215.7L418.6 214.5L413.7 210.2L406.6 206.2L404.9 205.8L403.7 204.6L402.3 201.5L401.7 198.1L402.2 196.2L402.7 195.6L407.7 193.1L412.5 192.5L414.3 193.3L415.2 194.7L416.7 195.8L417.9 197.8L418.8 198.5L422.0 199.5L423.0 199.3L424.9 198.1L425.9 196.1L425.8 193.8L424.7 191.9L420.5 188.5L418.8 186.7L415.9 185.3L414.8 184.4L412.3 183.8L410.1 183.6L406.4 183.9L402.0 185.2L400.0 186.3L397.4 187.2Z"/></g><g class="f f-snap"><path d="M211 284L208 206Q230 192 252 206L249 284Z" class="bat"/><path d="M208 206Q230 192 252 206L250 220Q230 208 210 220Z" class="bat-tip"/><path class="tape-shadow" d="M14.0 172.2L11.0 172.0L12.1 175.7L8.3 183.1L7.9 188.6L14.4 196.5L12.1 203.6L13.8 209.8L11.3 213.9L14.7 221.0L8.8 227.6L7.5 235.3L10.4 239.9L9.4 247.6L10.6 251.1L14.6 256.0L23.0 256.6L32.0 256.4L41.0 256.3L50.0 256.1L59.0 255.8L68.0 255.6L77.0 255.4L86.0 255.2L95.0 254.9L104.0 254.6L113.0 254.3L122.0 253.9L131.0 253.4L140.0 252.9L149.0 252.3L158.0 251.5L167.0 250.8L176.0 249.9L185.0 249.1L194.0 248.4L203.0 247.8L212.0 247.3L221.0 247.1L230.0 247.1L239.0 247.4L248.0 247.9L257.0 248.6L266.0 249.5L275.0 250.5L284.0 251.4L293.0 252.3L302.0 253.2L311.0 253.9L320.0 254.4L329.0 254.8L338.0 255.1L347.0 255.3L356.0 255.3L365.0 255.3L374.0 255.3L383.0 255.2L392.0 255.1L401.0 255.1L410.0 255.0L419.0 255.0L428.0 255.0L437.0 255.0L446.0 255.1L448.5 256.0L445.8 252.5L452.0 245.3L451.6 240.5L446.5 234.5L445.4 230.1L449.2 224.2L451.8 217.3L450.1 212.8L446.3 205.2L448.6 199.1L451.4 191.7L450.9 187.7L447.8 183.9L446.1 176.2L448.0 172.0L437.0 172.8L428.0 172.7L419.0 172.6L410.0 172.4L401.0 172.3L392.0 172.1L383.0 171.9L374.0 171.6L365.0 171.4L356.0 171.1L347.0 170.7L338.0 170.2L329.0 169.7L320.0 169.1L311.0 168.4L302.0 167.6L293.0 166.8L284.0 165.9L275.0 165.0L266.0 164.2L257.0 163.6L248.0 163.1L239.0 162.8L230.0 162.8L221.0 163.1L212.0 163.6L203.0 164.3L194.0 165.2L185.0 166.2L176.0 167.3L167.0 168.3L158.0 169.3L149.0 170.1L140.0 170.9L131.0 171.5L122.0 172.0L113.0 172.4L104.0 172.6L95.0 172.8L86.0 172.9L77.0 172.9L68.0 172.9L59.0 172.9L50.0 172.8L41.0 172.7L32.0 172.5L23.0 172.4Z" transform="translate(3 6)"/><path class="tape" d="M14.0 172.2L11.0 172.0L12.1 175.7L8.3 183.1L7.9 188.6L14.4 196.5L12.1 203.6L13.8 209.8L11.3 213.9L14.7 221.0L8.8 227.6L7.5 235.3L10.4 239.9L9.4 247.6L10.6 251.1L14.6 256.0L23.0 256.6L32.0 256.4L41.0 256.3L50.0 256.1L59.0 255.8L68.0 255.6L77.0 255.4L86.0 255.2L95.0 254.9L104.0 254.6L113.0 254.3L122.0 253.9L131.0 253.4L140.0 252.9L149.0 252.3L158.0 251.5L167.0 250.8L176.0 249.9L185.0 249.1L194.0 248.4L203.0 247.8L212.0 247.3L221.0 247.1L230.0 247.1L239.0 247.4L248.0 247.9L257.0 248.6L266.0 249.5L275.0 250.5L284.0 251.4L293.0 252.3L302.0 253.2L311.0 253.9L320.0 254.4L329.0 254.8L338.0 255.1L347.0 255.3L356.0 255.3L365.0 255.3L374.0 255.3L383.0 255.2L392.0 255.1L401.0 255.1L410.0 255.0L419.0 255.0L428.0 255.0L437.0 255.0L446.0 255.1L448.5 256.0L445.8 252.5L452.0 245.3L451.6 240.5L446.5 234.5L445.4 230.1L449.2 224.2L451.8 217.3L450.1 212.8L446.3 205.2L448.6 199.1L451.4 191.7L450.9 187.7L447.8 183.9L446.1 176.2L448.0 172.0L437.0 172.8L428.0 172.7L419.0 172.6L410.0 172.4L401.0 172.3L392.0 172.1L383.0 171.9L374.0 171.6L365.0 171.4L356.0 171.1L347.0 170.7L338.0 170.2L329.0 169.7L320.0 169.1L311.0 168.4L302.0 167.6L293.0 166.8L284.0 165.9L275.0 165.0L266.0 164.2L257.0 163.6L248.0 163.1L239.0 162.8L230.0 162.8L221.0 163.1L212.0 163.6L203.0 164.3L194.0 165.2L185.0 166.2L176.0 167.3L167.0 168.3L158.0 169.3L149.0 170.1L140.0 170.9L131.0 171.5L122.0 172.0L113.0 172.4L104.0 172.6L95.0 172.8L86.0 172.9L77.0 172.9L68.0 172.9L59.0 172.9L50.0 172.8L41.0 172.7L32.0 172.5L23.0 172.4Z"/><path class="bump" d="M204 165.0Q199 205.0 205 244.0M257 165.0Q262 205.0 256 244.0"/><path class="crease" d="M47.0 175.0L47.9 183.3L49.2 195.4L50.3 208.5L50.1 219.9L48.1 229.8L44.8 239.3L41.4 247.3L39.1 253.0M101.0 174.6L101.6 182.5L102.4 193.8L103.1 206.3L103.4 217.5L103.1 227.6L102.3 237.7L101.5 246.4L100.9 252.6M173.0 170.3L173.3 177.0L173.7 186.5L174.1 197.4L174.3 207.8L174.2 218.6L174.0 230.1L173.7 240.5L173.5 247.7M291.0 170.7L291.0 176.5L291.0 184.7L290.8 194.3L290.1 204.2L288.6 215.3L286.4 227.9L284.2 239.4L282.8 247.3M352.0 174.4L351.2 181.4L350.0 191.4L348.7 202.7L347.5 213.3L346.5 223.9L345.5 235.1L344.6 245.1L344.0 252.1M418.0 175.0L416.9 183.2L415.4 195.0L413.9 207.9L413.1 219.2L413.3 229.2L414.2 238.9L415.2 247.2L415.9 253.0"/><path class="ink" fill-rule="evenodd" d="M170.4 196.0L172.1 196.1L178.5 195.1L183.0 193.0L184.4 191.3L184.8 190.3L184.9 189.2L184.3 187.2L183.7 186.4L181.9 185.6L170.1 187.0L168.0 187.5L166.6 186.4L163.9 185.9L161.2 187.0L159.7 188.7L157.4 188.9L150.1 190.7L148.2 190.4L145.8 191.0L143.7 192.5L142.5 194.9L142.6 197.5L143.1 198.6L143.8 199.6L146.0 200.7L147.2 200.7L155.3 198.5L158.8 198.2L158.5 201.0L158.6 207.5L157.9 216.1L158.0 221.5L157.4 225.0L157.5 228.1L157.0 233.6L157.4 238.2L157.2 240.0L157.3 241.2L158.5 243.2L160.5 244.2L161.7 244.2L163.9 243.3L164.8 242.4L165.9 240.1L166.6 235.2L166.5 230.5L167.2 226.9L166.8 224.0L167.4 217.6L167.3 212.8L168.2 206.3L168.4 198.1L168.6 196.7ZM186.4 195.5L183.3 204.9L183.0 208.6L183.6 215.3L184.9 221.1L186.3 223.5L186.9 225.7L190.8 230.1L193.9 232.0L196.7 233.2L201.4 234.2L203.7 234.2L206.4 233.4L210.4 231.6L219.0 222.9L220.3 221.0L220.8 219.3L222.0 228.2L222.6 229.6L222.8 231.8L223.3 232.9L224.9 234.6L227.1 235.1L228.3 234.9L229.3 234.4L230.9 232.6L231.4 230.3L231.1 224.3L230.5 220.1L229.8 218.1L229.3 211.3L231.6 211.1L233.6 211.2L236.9 210.5L245.8 210.4L247.5 210.5L247.6 212.8L248.2 215.0L248.5 223.2L249.6 230.0L250.0 231.1L251.6 232.9L253.7 233.6L255.8 233.1L257.3 231.5L257.7 230.4L258.1 226.0L257.7 217.8L256.6 207.1L256.7 198.6L257.0 195.9L256.8 189.2L257.1 186.6L256.8 184.1L256.3 182.7L254.4 180.7L251.9 179.9L250.6 180.0L248.3 181.3L247.1 183.7L246.8 186.3L247.3 188.9L247.4 201.5L236.8 201.4L232.8 202.0L228.7 202.2L228.5 195.0L228.4 187.8L228.9 185.3L228.5 182.3L227.2 179.9L224.9 178.6L223.6 178.5L221.0 179.3L219.2 181.4L218.6 184.2L219.1 187.7L214.2 182.6L208.4 179.0L204.4 178.3L203.3 178.6L199.0 180.8L195.9 183.9L193.4 185.8L189.1 190.9ZM218.6 214.6L216.3 214.1L214.1 214.9L205.0 223.6L202.5 225.1L199.9 225.3L198.0 224.7L195.2 221.8L193.3 217.3L192.3 211.2L192.7 206.8L193.5 204.8L193.7 202.9L194.3 201.9L195.0 199.6L197.2 195.7L202.6 190.0L205.8 187.7L207.0 187.4L207.4 187.7L209.7 191.0L211.4 192.2L212.0 194.0L212.7 194.9L214.4 196.1L216.6 196.5L219.0 195.6L219.2 207.6L219.9 210.9L219.9 213.0L220.5 216.9L219.5 215.3ZM41.2 202.3L40.7 203.6L40.5 206.2L40.6 210.2L42.2 213.8L44.3 216.7L47.1 219.0L48.6 219.5L49.8 220.5L52.4 221.1L57.5 223.1L58.2 224.0L61.9 226.8L64.3 229.7L62.8 234.6L60.4 237.6L59.1 238.6L57.4 239.0L55.9 238.7L49.8 236.8L47.6 235.8L43.7 234.9L41.8 235.5L40.5 237.1L40.0 239.1L40.5 241.1L41.9 242.5L45.7 244.2L56.2 247.6L61.1 247.8L64.8 246.6L68.5 243.5L71.4 239.8L73.5 233.2L73.7 230.4L73.3 228.0L70.7 223.7L64.0 217.9L58.8 214.7L56.5 214.1L54.5 213.0L53.0 212.9L51.5 212.0L50.7 211.0L49.9 208.2L50.3 206.8L51.9 204.9L54.2 203.3L58.9 201.6L60.8 202.2L67.7 209.5L68.7 209.9L70.9 209.8L72.8 208.6L73.8 206.5L73.8 204.1L73.0 202.1L72.3 201.1L67.9 198.2L66.8 197.0L63.3 194.4L59.7 192.6L57.0 192.4L51.1 194.0L46.6 196.4L44.3 198.3ZM75.4 201.4L78.5 210.8L81.3 221.6L84.5 232.4L85.0 235.8L86.3 239.8L85.7 243.2L85.9 244.6L87.3 247.1L88.4 248.0L91.0 248.6L93.6 247.7L95.5 245.6L96.4 243.0L96.5 240.9L97.9 234.9L100.5 227.3L102.1 223.5L104.3 230.3L106.5 237.0L106.8 239.1L108.7 245.5L110.7 247.4L113.3 248.0L115.9 247.1L117.0 246.1L117.8 244.9L119.0 241.8L118.9 239.1L121.7 229.6L124.4 220.0L126.8 210.5L129.1 201.0L129.9 195.6L130.4 198.7L129.9 200.9L129.8 209.5L129.7 218.1L130.2 224.1L130.1 233.0L130.6 236.1L130.9 243.2L132.1 245.3L134.1 246.4L136.4 246.2L138.4 244.7L139.1 243.6L139.7 241.2L139.9 235.2L139.2 226.4L139.3 217.2L139.5 210.0L139.8 202.7L139.5 200.3L140.2 194.1L139.4 191.4L137.6 189.6L135.0 189.1L133.7 189.4L131.5 191.0L130.4 193.0L129.8 190.6L128.1 188.9L125.9 188.5L123.7 189.3L122.8 190.1L122.1 191.1L120.1 196.3L118.4 204.0L116.7 211.6L115.5 215.1L114.6 220.6L112.6 227.0L111.5 223.5L111.2 220.9L109.9 218.2L107.2 209.9L107.1 207.3L105.9 205.2L104.4 204.0L103.2 203.6L100.7 203.7L99.6 204.3L97.8 206.2L97.2 209.0L95.1 214.7L94.1 216.4L91.6 224.0L89.5 216.8L87.5 209.6L85.4 202.4L84.6 196.4L83.3 194.1L81.0 192.8L79.7 192.6L77.2 193.4L76.2 194.3L75.0 196.8L74.8 198.2ZM268.6 190.8L282.4 191.9L284.7 191.4L287.3 191.3L288.9 190.8L290.2 189.4L290.7 187.4L290.6 186.3L290.2 185.2L288.7 183.6L284.9 182.5L280.9 182.6L276.2 182.0L268.5 181.9L265.4 180.4L264.1 180.1L261.6 180.7L259.8 182.5L258.9 185.3L258.7 186.8L259.3 189.3L259.3 198.6L259.2 207.9L260.0 217.6L260.8 227.4L260.2 230.0L260.8 232.5L262.6 234.4L266.0 235.5L267.1 235.4L268.6 234.7L272.1 235.0L274.3 234.7L280.3 234.6L283.5 234.9L285.8 234.7L288.2 235.3L292.8 234.5L293.6 233.9L294.6 232.1L294.6 229.9L293.5 227.9L290.7 226.1L286.8 225.5L277.7 225.8L273.5 225.3L270.0 225.5L268.8 211.6L273.3 211.1L278.9 211.6L282.0 212.3L285.7 212.6L287.4 211.6L288.0 210.8L288.4 208.8L288.3 207.7L287.3 205.7L284.0 203.5L280.0 203.0L276.6 202.1L274.7 202.3L273.1 201.8L268.9 201.9ZM323.6 219.0L328.3 218.7L330.8 219.2L336.0 218.3L341.5 215.6L342.5 214.8L346.7 209.0L347.2 207.7L348.8 202.5L348.9 201.2L348.5 198.3L346.6 195.1L344.4 192.5L341.4 189.8L335.6 186.1L333.1 184.9L328.5 183.8L323.6 184.6L321.3 185.3L319.6 184.3L316.9 184.2L315.7 184.7L313.8 186.6L312.9 190.8L313.1 192.2L314.4 195.6L314.2 200.1L314.8 211.5L314.1 222.8L313.5 225.1L312.9 231.5L313.1 233.4L312.9 235.2L313.5 237.6L315.1 239.4L317.3 240.2L318.5 240.1L319.5 239.6L321.1 238.0L322.0 235.4L322.7 231.0L323.5 224.1ZM332.7 193.7L336.6 195.8L338.6 198.1L339.4 199.8L338.0 203.6L335.3 207.3L332.5 209.1L330.0 209.9L324.3 209.7L323.9 206.5L323.4 194.8L327.9 193.5L330.8 193.1ZM377.5 223.2L381.7 235.6L384.0 240.1L385.9 241.2L386.9 241.3L388.0 241.1L389.8 240.0L390.8 238.0L390.4 234.1L388.1 226.5L385.6 220.1L385.3 217.0L384.9 215.9L383.6 214.5L381.0 208.2L380.6 204.8L377.8 198.0L374.2 184.7L373.7 183.4L371.9 181.5L369.5 180.9L368.2 181.1L367.1 181.6L365.3 183.5L364.7 186.2L363.4 188.4L358.0 200.6L355.7 207.4L354.2 209.9L353.1 214.4L349.1 226.4L348.5 229.7L345.9 235.5L346.0 238.5L346.5 239.9L348.5 242.0L351.3 242.8L353.9 242.0L355.8 239.9L356.9 237.1L357.0 234.3L358.7 229.2L359.2 226.6L362.9 225.0L365.7 224.7L367.5 223.8L371.9 223.1L375.9 222.8ZM369.3 200.4L370.9 204.4L373.8 213.8L370.1 213.9L367.8 214.5L364.3 214.7L363.0 215.2L366.7 205.8ZM395.1 188.7L392.7 193.0L392.2 196.0L393.6 203.7L396.2 208.9L397.8 210.5L399.0 211.1L401.3 212.9L407.6 215.5L409.7 216.9L414.9 221.6L415.8 223.5L414.8 226.4L413.5 228.4L410.3 231.9L409.1 232.4L402.8 230.5L398.1 228.1L394.4 227.2L392.6 227.8L391.4 229.3L390.9 231.2L391.0 232.2L392.0 233.9L392.8 234.6L394.3 235.0L395.3 235.8L404.6 240.2L409.9 241.5L414.0 241.0L418.9 237.4L421.4 234.6L423.2 231.0L425.3 225.0L425.2 222.3L423.5 218.9L420.9 215.6L418.6 214.3L413.7 210.0L406.6 206.0L404.9 205.5L403.7 204.3L402.3 201.2L401.7 197.7L402.2 195.9L402.7 195.3L407.7 192.9L412.5 192.3L414.3 193.2L415.2 194.6L416.7 195.7L417.9 197.7L418.8 198.4L422.0 199.4L423.0 199.2L424.9 198.0L425.9 196.0L425.8 193.7L424.7 191.8L420.5 188.4L418.8 186.6L415.9 185.2L414.8 184.3L412.3 183.6L410.1 183.4L406.4 183.6L402.0 184.9L400.0 186.0L397.4 186.7Z"/></g></svg></button>
+    <p class="legende"><span lang="fr"><span class="toujours" lang="en">Need the English? Hold the switch.</span></span><span lang="en"><span class="si-tient">Let go and it’s back to French.</span><span class="si-garde">Flip it back for French.</span></span></p>
+  </div>
+</section>
 
-<div class="wrap">
-
-  <section>
-    <div class="eyebrow"><span>Le prix, honnête</span><span class="moitie"></span><span class="fr">The price, honestly</span></div>
-    <h2>« La première table est gratuite. Toujours. »</h2>
-    <p class="h2-en">Your first table is free. Always.</p>
-    <p>Ensuite, une place coûte le prix d'un café : <strong>5&nbsp;$</strong>, rond et honnête. Le vrai produit du prix, ce n'est pas l'argent — c'est de se présenter. Chaque dollar se partage au grand jour :</p>
-    <p class="en-line">After that, a seat costs the price of a coffee: <strong>$5</strong>, round and honest. The real product of the price isn't money — it's showing up. Every dollar splits in the open:</p>
-    <div class="split">
-      <span class="chip"><strong>65&nbsp;%</strong> à l'Hôte</span>
-      <span class="chip"><strong>20&nbsp;%</strong> à Bilingua</span>
-      <span class="chip"><strong>15&nbsp;%</strong> au fonds communautaire</span>
-    </div>
-    <p class="split-en">65% to the Host · 20% to Bilingua · 15% to the community fund</p>
-    <p class="money-note">Les rails sont visibles mais éteints : ils s'allument après les premières tables, pas avant. Aucun vrai dollar ne bouge pour l'instant.
-      <span class="en">The rails are visible but switched off — they turn on after the first tables, not before. No real money moves yet.</span></p>
-  </section>
-
-  <section>
-    <div class="eyebrow"><span>La salle de répétition</span><span class="moitie"></span><span class="fr">The rehearsal room</span></div>
-    <div class="rehearsal">
-      <img src="shots/4-world-spawn.png" alt="Vue pixel-art SNES du pont piétonnier de Fredericton menant au centre-ville dans le jeu Bilingua" width="1024" height="720">
-      <div>
-        <h3>« On t'a construit toute une ville en pixels pour te réchauffer avant. »</h3>
-        <p class="en">We built you a whole pixel town to warm up in.</p>
-        <p>Avant la vraie table, tu peux t'entraîner seul·e, à zéro risque, dans le jeu. Exerce-toi avec un robot pour parler à une personne.</p>
-        <p class="en">Before the real table, you can rehearse alone, at zero stakes, in the game. Practice with a robot so you can talk to a person.</p>
-        <p class="quiet-link"><a href="play/">Entrer dans la ville · <em>Enter the town →</em></a></p>
+<section class="bas" id="qui">
+  <div class="marge bloc qui">
+    <div id="sortie">
+      <h2 id="s-titre"><span lang="fr">Le premier samedi</span><span lang="en">The first Saturday</span></h2>
+      <p id="s-texte" aria-live="polite"><span lang="fr">Dès qu’on est six, on choisit la date et on t’écrit.</span><span lang="en">As soon as there are six of us, we pick the date and email you.</span></p>
+      <div class="rangs" id="rangs" hidden>
+        <div class="rang"><h3 id="r-parle"></h3><ul class="places" id="p-parle"></ul></div>
+        <div class="rang"><h3 id="r-apprend"></h3><ul class="places" id="p-apprend"></ul></div>
       </div>
     </div>
-  </section>
 
-  <section id="liste">
-    <div class="eyebrow"><span>La liste</span><span class="moitie"></span><span class="fr">The list</span></div>
-    <h2>« Pas encore de table près de toi ? »</h2>
-    <p class="h2-en">No table near you yet?</p>
-    <p>Fredericton d'abord. Laisse ton courriel — on t'écrit quand une table s'ouvre. Pas de spam, pas de compte, jamais revendu.</p>
-    <p class="en-line">Fredericton first. Leave your email — we'll write when a table opens. No spam, no account, never sold.</p>
-    <form name="waitlist" method="POST" action="merci.html" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="waitlist">
-      <p class="hp"><label>Don't fill this out: <input name="bot-field"></label></p>
-      <label for="w-name">Nom / Name</label>
-      <input type="text" id="w-name" name="name" required autocomplete="name">
-      <label for="w-email">Courriel / Email</label>
-      <input type="email" id="w-email" name="email" required autocomplete="email">
-      <fieldset class="parcours-group">
-        <legend>Ton parcours (optionnel) / Your path (optional) <span class="opt-tag">— ça débloque rien, ça nous aide à équilibrer la table / unlocks nothing, helps us balance the table</span></legend>
-        <div class="parcours">
-          <label><input type="radio" name="parcours" value="francophone"> Francophone 🌟</label>
-          <label><input type="radio" name="parcours" value="apprenant"> Apprenant·e 🌱 <span>/ Learner</span></label>
-          <label><input type="radio" name="parcours" value="entre-les-deux"> Entre les deux 🌗 <span>/ In between</span></label>
-          <label><input type="radio" name="parcours" value="prefere-ne-pas-dire"> Je préfère ne pas dire 🕊️ <span>/ Prefer not to say</span></label>
+    <div id="cote-droit">
+      <form id="inscrire" novalidate>
+        <p id="invite-mot" hidden><b><span lang="fr">Quelqu’un que tu connais t’attend pour y aller.</span><span lang="en">Someone you know is waiting to go with you.</span></b></p>
+        <fieldset>
+          <legend><span lang="fr">Toi, tu…</span><span lang="en">You…</span></legend>
+          <div class="cotes">
+            <label><input type="radio" name="cote" value="parle"><b><span lang="fr">parles français</span><span lang="en">speak French</span></b><small><span lang="fr">à l’aise, peu importe l’accent</span><span lang="en">comfortably, any accent</span></small></label>
+            <label><input type="radio" name="cote" value="apprend"><b><span lang="fr">apprends</span><span lang="en">are learning</span></b><small><span lang="fr">même si t’as pas pratiqué depuis vingt ans</span><span lang="en">even if you haven’t practised in twenty years</span></small></label>
+          </div>
+        </fieldset>
+        <div class="champ">
+          <label for="prenom"><span lang="fr">Ton prénom</span><span lang="en">Your first name</span></label>
+          <input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="30" aria-describedby="prenom-aide">
+          <small id="prenom-aide"><span lang="fr">Pour ton bout de ruban. Le site montre jamais ton prénom aux autres.</span><span lang="en">For your strip of tape. The site never shows your name to anyone else.</span></small>
         </div>
-      </fieldset>
-      <label for="w-msg">Message (optionnel) / Message (optional)</label>
-      <textarea id="w-msg" name="message" placeholder="Dis-nous ce que tu veux / Anything you'd like us to know"></textarea>
-      <button type="submit">« M'ajouter à la liste » · <em>Add me to the list</em></button>
-      <p class="form-help err">Ça n'a pas passé de notre côté ? Écris-nous directement : <a href="mailto:kurtrgoddard@gmail.com">kurtrgoddard@gmail.com</a><br>
-        <span class="en-line">That didn't go through on our end? Email us directly.</span></p>
-    </form>
-  </section>
+        <div class="champ">
+          <label for="courriel"><span lang="fr">Ton courriel</span><span lang="en">Your email</span></label>
+          <input id="courriel" name="courriel" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="courriel-aide">
+          <small id="courriel-aide"><span lang="fr">Pour te dire si c’est confirmé ou annulé. Effacé 30 jours après la sortie.</span><span lang="en">To tell you if it’s on or off. Deleted 30 days after the outing.</span></small>
+        </div>
+        <p class="miel" aria-hidden="true"><label>Site <input name="site" tabindex="-1" autocomplete="off"></label></p>
+        <label class="coche"><input type="checkbox" name="adulte" id="adulte"><span lang="fr">J’ai 18 ans ou plus</span><span lang="en">I’m 18 or older</span></label>
+        <p class="erreur" id="erreur" role="alert" hidden></p>
+        <div><button class="ruban grand" type="submit" id="envoyer"><span lang="fr">Mets-moi sur la liste</span><span lang="en">Put me on the list</span></button></div>
+      </form>
 
-</div><!-- /wrap -->
-
-<div class="safety">
-  <div class="wrap">
-    <section>
-      <div class="eyebrow"><span>La sécurité</span><span class="moitie"></span><span class="fr">Safety</span></div>
-      <p>Lieux publics seulement. Des groupes de 3 à 6, jamais en tête-à-tête. 18+. On te corrige seulement si tu le demandes, et « ce soir, j'écoute » est toujours permis.</p>
-      <p class="en">Public places only. Groups of 3 to 6, never one-on-one. 18+. We correct you only if you ask, and "tonight, I just listen" is always allowed.</p>
-      <p class="quiet-link"><a href="securite.html">Comment on protège la table · <em>How we keep the table safe →</em></a></p>
-    </section>
+      <div class="moi" id="moi" tabindex="-1" hidden>
+        <p class="ruban nom etiquette" id="m-nom"></p>
+        <p class="etat" id="m-etat"></p>
+        <p id="m-texte"></p>
+        <div class="actions">
+          <button class="ruban" type="button" id="m-inviter"><span lang="fr">Invite quelqu’un</span><span lang="en">Invite someone</span></button>
+          <button class="lien" type="button" id="m-agenda" hidden><span lang="fr">Mets ça dans mon agenda</span><span lang="en">Add it to my calendar</span></button>
+          <button class="lien" type="button" id="m-annuler"><span lang="fr">Finalement, je peux pas venir</span><span lang="en">I can’t come any more</span></button>
+        </div>
+        <p id="m-copie" role="status"></p>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
-<div class="wrap">
-  <footer>
-    <p><strong>La Table</strong> est un projet civique de Kurt Goddard (Fredericton, N.-B.). Adultes 18+. On réserve une table, jamais une personne. Pas de profils, pas de messagerie, pas de photos de gens.</p>
-    <p class="en"><strong>La Table</strong> is a civic project by Kurt Goddard (Fredericton, NB). Adults 18+. You reserve a table, never a person. No profiles, no messaging, no photos of people.</p>
-    <p class="links"><a href="rencontres.html">Réserver une place</a> · <a href="hote.html">Devenir Hôte</a> · <a href="securite.html">Sécurité / Safety</a> · <a href="pourquoi.html">Pourquoi / Why</a> · <a href="billets.html">Billets / Tickets</a> · <a href="expedition.html">L'expédition</a> · <a href="proposer.html">Proposer une table</a> · <a href="play/">La salle de répétition</a> · <a href="privacy.html">Vie privée / Privacy</a> · <a href="terms.html">Conditions / Terms</a></p>
-    <p>Sur le territoire non cédé des Wolastoqiyik, le long du Wolastoq (fleuve Saint-Jean). / On the unceded territory of the Wolastoqiyik, along the Wolastoq (Saint John River).</p>
-  </footer>
-</div>
+<section class="marge bloc">
+  <h2><span lang="fr">Une heure, pas plus</span><span lang="en">One hour, tops</span></h2>
+  <ol class="heure">
+    <li><b><span lang="fr">10 h</span><span lang="en">10:00</span></b><p><span lang="fr">On se retrouve au marché. Tu écris ton prénom sur un bout de ruban adhésif bleu et tu le colles sur ton manteau.</span><span lang="en">We meet at the market. You write your first name on a strip of blue tape and stick it on your coat.</span></p></li>
+    <li><b><span lang="fr">10 h 05</span><span lang="en">10:05</span></b><p><span lang="fr">Vous partez à trois avec une mission. Vous marchez, vous regardez, vous jasez.</span><span lang="en">You head off in threes with an errand. You walk, you look around, you talk.</span></p></li>
+    <li><b><span lang="fr">10 h 25</span><span lang="en">10:25</span></b><p><span lang="fr">Tout le monde revient, change de groupe et prend une autre mission.</span><span lang="en">Everyone comes back, swaps groups and takes a new errand.</span></p></li>
+    <li><b><span lang="fr">10 h 50</span><span lang="en">10:50</span></b><p><span lang="fr">C’est fini. Un café si ça te tente. Ton épicerie est faite.</span><span lang="en">Done. Coffee if you feel like it. And your groceries are bought.</span></p></li>
+  </ol>
+</section>
 
-<script>
-/* form-fallback: Netlify Forms only capture on Netlify hosting.
-   Everywhere else (GitHub Pages — github.io or the bilingua.app custom domain),
-   swap form submits for mailto so nothing silently fails. */
-if (!location.hostname.endsWith('netlify.app')) {
-  document.querySelectorAll('form[data-netlify]').forEach(f => {
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const kind = ({waitlist:'Waitlist', feedback:'Feedback', 'proposer-quete':'Quête proposée'})[f.getAttribute('name')] || f.getAttribute('name');
-      const data = new FormData(f);
-      let body = '';
-      for (const [k, v] of data.entries()) if (k !== 'form-name' && k !== 'bot-field' && v) body += k + ': ' + v + '\n';
-      location.href = 'mailto:kurtrgoddard@gmail.com?subject=' + encodeURIComponent('Bilingua Quest ' + kind) + '&body=' + encodeURIComponent(body);
-    });
-  });
-}
-</script>
+<section class="marge bloc" style="padding-top:0">
+  <div class="regles">
+    <div><h3 lang="fr" class="toujours">Switche pas.</h3><p><span lang="fr">Quelqu’un glisse vers l’anglais? Tout le monde a le droit de dire « switche pas ». Y compris à soi-même.</span><span lang="en">Someone slides into English? Anyone gets to say “switche pas.” Including to themselves.</span></p></div>
+    <div><h3><span lang="fr">Vole un mot, garde la langue.</span><span lang="en">Steal a word, keep the language.</span></h3><p><span lang="fr">Il te manque un mot? Dis-le en anglais au milieu de ta phrase et continue.</span><span lang="en">Missing a word? Say it in English in the middle of your French sentence and keep going.</span></p></div>
+    <div><h3><span lang="fr">Personne te corrige.</span><span lang="en">Nobody corrects you.</span></h3><p><span lang="fr">Sauf si tu le demandes.</span><span lang="en">Unless you ask them to.</span></p></div>
+  </div>
+</section>
 
-<script>
-/* Prochaine table — fetch next upcoming table from the live backend, degrade to
-   rendezvous.json, then to nothing. Never surfaces an error to the user. */
-(function () {
-  var API = 'https://tgzouzrqaqpjyqjbveaz.supabase.co/functions/v1/bq-tables';
-  var el = document.getElementById('nextTable');
-  if (!el) return;
-  var today = new Date(); today.setHours(0, 0, 0, 0);
+<section class="marge bloc" style="padding-top:0" aria-labelledby="mission-titre">
+  <h2 id="mission-titre"><span lang="fr">Une mission, au hasard</span><span lang="en">An errand, at random</span></h2>
+  <div class="carte" aria-live="polite">
+    <p class="quoi" id="c-quoi"><span lang="fr">Trouvez quelque chose que personne dans votre groupe a jamais mangé. Décidez qui goûte en premier.</span><span lang="en">Find something none of the three of you has ever eaten. Decide who tries it first.</span></p>
+    <p class="debut"><span lang="fr">Pour commencer : </span><span lang="en">To start: </span><span id="c-debut" lang="fr" class="toujours">« As-tu déjà goûté à ça? »</span></p>
+  </div>
+  <div class="actions">
+    <button class="ruban" type="button" id="c-autre"><span lang="fr">Une autre</span><span lang="en">Another one</span></button>
+    <button class="lien" type="button" id="c-ecoute" hidden><span lang="fr">Écoute-la</span><span lang="en">Hear it in French</span></button>
+    <a href="cartes.html"><span lang="fr">Les 24 missions</span><span lang="en">All 24 errands</span></a>
+  </div>
+</section>
 
-  function upcoming(items, getDate) {
-    var soonest = null, soonestDate = null;
-    for (var i = 0; i < items.length; i++) {
-      var raw = getDate(items[i]);
-      if (!raw) continue;
-      var d = new Date(raw + 'T00:00:00');
-      if (isNaN(d.getTime()) || d < today) continue;
-      if (!soonestDate || d < soonestDate) { soonestDate = d; soonest = items[i]; }
-    }
-    return soonest;
-  }
+<section class="bas">
+  <div class="marge bloc">
+    <h2 style="max-width:15em"><span lang="fr">Tu parles français? D’habitude, à Fredericton, c’est toi qui switches.</span><span lang="en">Speak French? In Fredericton, you’re usually the one who switches.</span></h2>
+    <p><span lang="fr">Pas le samedi à 10 h. Tu fais ton épicerie comme toujours, avec deux personnes de plus. Rien à préparer, personne à évaluer. Acadie, Madawaska, Québec, Cameroun, Maroc, France : ton français, c’est le bon.</span><span lang="en">Not on Saturday at 10. You buy your groceries the way you always do, with two extra people. Nothing to prepare, nobody to grade. Acadie, Madawaska, Quebec, Cameroon, Morocco, France: your French is the right French.</span></p>
+    <p><span lang="fr">Ici, « switche pas » veut dire que t’as pas besoin de changer de langue pour nous. Et quand tu viens, deux autres personnes peuvent venir aussi.</span><span lang="en">Here, “switche pas” means you don’t have to change languages for us. And when you come, two other people can come too.</span></p>
+    <p><span lang="fr">Ce réflexe de répondre en anglais a même un nom : <a href="https://doi.org/10.7202/1125559ar">le Moncton switch</a>, décrit en 2026 par Shayna-Eve Hébert, de l’Université de Moncton.</span><span lang="en">That habit of answering in English even has a name: <a href="https://doi.org/10.7202/1125559ar">the Moncton switch</a>, described in 2026 by Shayna-Eve Hébert of the Université de Moncton.</span></p>
+    <p><a class="ruban grand" href="#qui" id="je-parle"><span lang="fr">Je viens</span><span lang="en">I’ll come</span></a></p>
+  </div>
+</section>
 
-  function fmtDate(raw) {
-    var d = new Date(raw + 'T00:00:00');
-    if (isNaN(d.getTime())) return raw;
-    try { return d.toLocaleDateString('fr-CA', { weekday: 'long', day: 'numeric', month: 'long' }); }
-    catch (e) { return raw; }
-  }
+<section class="marge bloc">
+  <h2><span lang="fr">Pour que tout le monde soit à l’aise</span><span lang="en">So everyone’s comfortable</span></h2>
+  <ul class="simple">
+    <li><span lang="fr">Toujours au marché, le matin, avec plein de monde autour.</span><span lang="en">Always at the market, in the morning, with plenty of people around.</span></li>
+    <li><span lang="fr">Toujours à trois ou plus. Jamais à deux.</span><span lang="en">Always three or more. Never just two.</span></li>
+    <li><span lang="fr">On change de groupe à la mi-temps : personne reste pris avec personne.</span><span lang="en">Groups change halfway, so nobody’s stuck with anybody.</span></li>
+    <li><span lang="fr">La personne responsable reste au point de rencontre du début à la fin. Dis « je change de groupe » et c’est fait, sans explication.</span><span lang="en">Someone in charge stays at the meeting spot the whole hour. Say you’re changing groups and it’s done, no explanation needed.</span></li>
+    <li><span lang="fr">Des prénoms seulement. Pas de profils, pas de photos, pas de messages. Le site dit combien de personnes viennent, jamais qui.</span><span lang="en">First names only. No profiles, no photos, no messages. The site says how many are coming, never who.</span></li>
+    <li><span lang="fr">18 ans et plus. Quelqu’un qui met les autres mal à l’aise revient pas.</span><span lang="en">18 and over. Anyone who makes people uncomfortable doesn’t come back.</span></li>
+    <li><span lang="fr">Quelque chose allait pas? <a href="mailto:kurtrgoddard@gmail.com?subject=Switche%20pas">Écris à Kurt</a>, c’est lui qui organise.</span><span lang="en">Something wasn’t right? <a href="mailto:kurtrgoddard@gmail.com?subject=Switche%20pas">Email Kurt</a>, who runs it.</span></li>
+  </ul>
+</section>
 
-  function render(titre, dateRaw, heure, lieu, places) {
-    if (!titre || !lieu) return;
-    var bits = [];
-    if (dateRaw) bits.push(fmtDate(dateRaw));
-    if (heure) bits.push(heure);
-    var when = bits.join(' ');
-    var placesTxt = (places === 0 || places > 0) ? ' · ' + places + ' place' + (places === 1 ? '' : 's') : '';
-    el.innerHTML = '<a href="rencontres.html"><span class="star">★</span> Prochaine table : <strong>' +
-      esc(titre) + '</strong> — ' + esc(when) + (lieu ? ', ' + esc(lieu) : '') + esc(placesTxt) + '</a>';
-    el.classList.add('on');
-  }
+<section class="marge bloc" style="padding-top:0" id="ville">
+  <h2><span lang="fr">Y a déjà du français en ville</span><span lang="en">There’s already French in town</span></h2>
+  <p><span lang="fr">C’est pas nous qui organisons ça, et t’as pas besoin de nous. Vas-y.</span><span lang="en">We don’t run any of this, and you don’t need us for it. Go.</span></p>
+  <ul class="ville">
+    <li data-fin="2027-01-15"><b><span lang="fr">Ven. 15 janvier, 17 h</span><span lang="en">Fri. January 15, 5 pm</span></b><a href="https://centre-sainte-anne.nb.ca/spectacles-et-activites/programmation/5-a-7-avec-izabelle-ouellet"><span lang="fr">5 à 7 avec Izabelle Ouellet</span><span lang="en">5 à 7 with Izabelle Ouellet</span></a><span><span lang="fr">Musique au Speedbumps, 102, rue Main. Gratuit.</span><span lang="en">Live music at Speedbumps, 102 Main Street. Free.</span></span></li>
+    <li data-fin="2027-01-28"><b><span lang="fr">Jeu. 28 janvier, 19 h 30</span><span lang="en">Thu. January 28, 7:30 pm</span></b><a href="https://centre-sainte-anne.nb.ca/spectacles-et-activites/programmation/damien-robitaille-ultraviolet">Damien Robitaille : Ultraviolet</a><span><span lang="fr">Concert, Théâtre Bernard-Poirier, 715, rue Priestman. 28 $.</span><span lang="en">Concert, Théâtre Bernard-Poirier, 715 Priestman Street. $28.</span></span></li>
+    <li data-fin="2027-02-06"><b><span lang="fr">Sam. 6 février, 13 h</span><span lang="en">Sat. February 6, 1 pm</span></b><a href="https://centre-sainte-anne.nb.ca/spectacles-et-activites/programmation/atelier-creatif"><span lang="fr">Atelier de textile avec Alina Karmadanova</span><span lang="en">Textile workshop with Alina Karmadanova</span></a><span><span lang="fr">Musée des beaux-arts Beaverbrook, 703, rue Queen. Gratuit, inscription requise.</span><span lang="en">Beaverbrook Art Gallery, 703 Queen Street. Free, registration required.</span></span></li>
+    <li data-fin="2027-02-12"><b><span lang="fr">Ven. 12 février, 17 h</span><span lang="en">Fri. February 12, 5 pm</span></b><a href="https://centre-sainte-anne.nb.ca/spectacles-et-activites/programmation/5-a-7-avec-fast-eddie-et-les-fembots"><span lang="fr">5 à 7 avec Fast Eddie et les Fembots</span><span lang="en">5 à 7 with Fast Eddie et les Fembots</span></a><span><span lang="fr">Groupe d’ici, en français et en anglais, au Speedbumps, 102, rue Main. Gratuit.</span><span lang="en">Local band, bilingual set, Speedbumps, 102 Main Street. Free.</span></span></li>
+    <li data-fin="2027-03-20"><b><span lang="fr">Sam. 20 mars, 17 h 30</span><span lang="en">Sat. March 20, 5:30 pm</span></b><a href="https://centre-sainte-anne.nb.ca/spectacles-et-activites/programmation/journee-internationale-de-la-francophonie"><span lang="fr">Souper cabane à sucre et Caroline Savoie</span><span lang="en">Sugar-shack supper and Caroline Savoie</span></a><span><span lang="fr">Journée internationale de la Francophonie, Centre communautaire Sainte-Anne, 715, rue Priestman.</span><span lang="en">International Francophonie Day, Centre communautaire Sainte-Anne, 715 Priestman Street.</span></span></li>
+    <li><b><span lang="fr">En semaine</span><span lang="en">Weekdays</span></b><a href="https://www.unb.ca/crf/conversation.html"><span lang="fr">Groupes de conversation de l’UNB</span><span lang="en">Conversation groups, UNB</span></a><span><span lang="fr">Singer Hall 156, pour la communauté de l’UNB. L’horaire d’hiver est pas encore affiché : vérifie avant d’y aller.</span><span lang="en">Singer Hall 156, for the UNB community. Winter times aren’t posted yet, so check before you go.</span></span></li>
+    <li><b><span lang="fr">Les lundis</span><span lang="en">Mondays</span></b><a href="https://www.fredericton.ca/recreation-culture/conversational-french-drop"><span lang="fr">Rencontres en français, Ville de Fredericton</span><span lang="en">Conversational French drop-in, City of Fredericton</span></a><span><span lang="fr">50 ans et plus. La session d’automne est finie : vérifie les dates d’hiver.</span><span lang="en">Ages 50 and up. The fall run is over, so check for winter dates.</span></span></li>
+  </ul>
+  <p><span lang="fr">Vérifié le 26 décembre 2026. Il manque quelque chose? <a href="mailto:kurtrgoddard@gmail.com?subject=Du%20fran%C3%A7ais%20en%20ville">Dis-le-nous.</a></span><span lang="en">Checked December 26, 2026. Something missing? <a href="mailto:kurtrgoddard@gmail.com?subject=French%20in%20town">Tell us.</a></span></p>
+</section>
+</main>
 
-  function esc(s) { var d = document.createElement('div'); d.textContent = String(s == null ? '' : s); return d.innerHTML; }
+<footer class="bas">
+  <div class="marge fin">
+    <p class="liens"><a href="cartes.html"><span lang="fr">Les missions</span><span lang="en">The errands</span></a><a href="privacy.html"><span lang="fr">Vie privée</span><span lang="en">Privacy</span></a><a href="terms.html"><span lang="fr">Conditions</span><span lang="en">Terms</span></a><a href="mailto:kurtrgoddard@gmail.com?subject=Switche%20pas"><span lang="fr">Écrire</span><span lang="en">Email</span></a></p>
+    <p><span lang="fr">Un projet de Kurt Goddard, à Fredericton. Gratuit, sans pub, sans compte.</span><span lang="en">A project by Kurt Goddard, in Fredericton. Free, no ads, no account.</span></p>
+    <p><span lang="fr">Sur le territoire non cédé des Wolastoqiyik, le long du Wolastoq.</span><span lang="en">On the unceded territory of the Wolastoqiyik, along the Wolastoq.</span></p>
+  </div>
+</footer>
 
-  function fromBackend() {
-    return fetch(API, { headers: { 'accept': 'application/json' } })
-      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
-      .then(function (j) {
-        if (!j || !j.ok || !Array.isArray(j.tables)) throw new Error('shape');
-        var open = j.tables.filter(function (t) { return t && t.statut !== 'complet'; });
-        var t = upcoming(open.length ? open : j.tables, function (x) { return x.date_at; });
-        if (!t) throw new Error('none');
-        render(t.titre_fr || t.titre_en, t.date_at, t.heure, t.lieu, t.places_restantes);
-      });
-  }
-
-  function fromJson() {
-    return fetch('rendezvous.json', { headers: { 'accept': 'application/json' } })
-      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
-      .then(function (arr) {
-        if (!Array.isArray(arr)) throw new Error('shape');
-        var tables = arr.filter(function (x) { return x && x.format === 'table' && x.date; });
-        var t = upcoming(tables.length ? tables : arr, function (x) { return x.date; });
-        if (!t) throw new Error('none');
-        render(t.titre_fr || t.titre_en, t.date, t.heure, t.lieu, t.places);
-      });
-  }
-
-  fromBackend().catch(function () { return fromJson(); }).catch(function () { /* show nothing */ });
-})();
-</script>
+<script src="missions.js"></script>
+<script src="liste.js"></script>
 </body>
 </html>
