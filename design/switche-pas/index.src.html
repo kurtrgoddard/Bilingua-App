@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switche pas : fais ton épicerie en français à Fredericton</title>
+<meta name="description" content="Saturday mornings at the Boyce Market in Fredericton: do your groceries in French, in threes, with someone who won't switch to English on you. Free. / Le samedi matin au marché Boyce, on fait l'épicerie en français, à trois. Gratuit.">
+<meta property="og:title" content="Switche pas">
+<meta property="og:description" content="Do your Saturday groceries in French at the Boyce Market. Nobody answers you in English.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bilingua.app/">
+<meta property="og:image" content="https://bilingua.app/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#97D6B7">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="type/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sp.css">
+<script src="sp.js"></script>
+</head>
+<body>
+
+<header class="haut marge">
+  <span>Fredericton</span>
+  <button class="lien toujours" type="button" data-anglais aria-pressed="false"><span lang="fr"><span class="toujours" lang="en">English</span></span><span lang="en"><span class="toujours" lang="fr">Français</span></span></button>
+</header>
+
+<main>
+<section class="affiche marge">
+  <div>
+    <h1><span lang="fr">Fais ton épicerie en français.</span><span lang="en">Do your groceries in French.</span></h1>
+    <p class="dit"><span lang="fr">Le samedi matin, au marché Boyce. Une personne qui parle français, deux qui apprennent, une mission à faire ensemble. Personne te répond en anglais. C’est gratuit.</span><span lang="en">Saturday mornings at the Boyce Market. One person who speaks French, two who are learning, one errand to do together. Nobody answers you in English. It’s free.</span></p>
+    <a class="ruban grand" href="#qui"><span lang="fr">J’y vais</span><span lang="en">I’m going</span></a>
+  </div>
+  <div class="interrupteur">
+    <button class="plaque" type="button" data-f="on" aria-label="Interrupteur. Hold for English, let go for French."><!--INTERRUPTEUR--></button>
+    <p class="legende"><span lang="fr"><span class="toujours" lang="en">Need the English? Hold the switch.</span></span><span lang="en">Let go and it’s back to French.</span></p>
+  </div>
+</section>
+
+<section class="bas" id="qui">
+  <div class="marge bloc qui">
+    <div id="sortie">
+      <h2 id="s-titre"><span lang="fr">Le premier samedi</span><span lang="en">The first Saturday</span></h2>
+      <p id="s-texte" aria-live="polite"><span lang="fr">Dès qu’on est six, on choisit la date et on t’écrit.</span><span lang="en">As soon as there are six of us, we pick the date and email you.</span></p>
+      <div class="rangs" id="rangs" hidden>
+        <div class="rang"><h3 id="r-parle"></h3><ul class="places" id="p-parle"></ul></div>
+        <div class="rang"><h3 id="r-apprend"></h3><ul class="places" id="p-apprend"></ul></div>
+      </div>
+    </div>
+
+    <div id="cote-droit">
+      <form id="inscrire" novalidate>
+        <p id="invite-mot" hidden><b><span lang="fr">Quelqu’un que tu connais t’attend pour y aller.</span><span lang="en">Someone you know is waiting to go with you.</span></b></p>
+        <fieldset>
+          <legend><span lang="fr">Toi, tu…</span><span lang="en">You…</span></legend>
+          <div class="cotes">
+            <label><input type="radio" name="cote" value="parle"><b><span lang="fr">parles français</span><span lang="en">speak French</span></b><small><span lang="fr">n’importe quel accent</span><span lang="en">any accent at all</span></small></label>
+            <label><input type="radio" name="cote" value="apprend"><b><span lang="fr">apprends</span><span lang="en">are learning</span></b><small><span lang="fr">même si ça fait vingt ans</span><span lang="en">even if it’s been twenty years</span></small></label>
+          </div>
+        </fieldset>
+        <div class="champ">
+          <label for="prenom"><span lang="fr">Ton prénom</span><span lang="en">Your first name</span></label>
+          <input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="30" aria-describedby="prenom-aide">
+          <small id="prenom-aide"><span lang="fr">Pour ton bout de ruban. Il apparaît jamais sur le site.</span><span lang="en">For your strip of tape. It never shows on the site.</span></small>
+        </div>
+        <div class="champ">
+          <label for="courriel"><span lang="fr">Ton courriel</span><span lang="en">Your email</span></label>
+          <input id="courriel" name="courriel" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="courriel-aide">
+          <small id="courriel-aide"><span lang="fr">Pour te dire si c’est confirmé ou annulé. Effacé 30 jours après la sortie.</span><span lang="en">To tell you if it’s on or off. Deleted 30 days after the outing.</span></small>
+        </div>
+        <p class="miel" aria-hidden="true"><label>Site <input name="site" tabindex="-1" autocomplete="off"></label></p>
+        <label class="coche"><input type="checkbox" name="adulte" id="adulte"><span lang="fr">J’ai 18 ans ou plus</span><span lang="en">I’m 18 or older</span></label>
+        <p class="erreur" id="erreur" role="alert" hidden></p>
+        <div><button class="ruban grand" type="submit" id="envoyer"><span lang="fr">Mets-moi sur la liste</span><span lang="en">Put me on the list</span></button></div>
+      </form>
+
+      <div class="moi" id="moi" tabindex="-1" hidden>
+        <p class="ruban nom etiquette" id="m-nom"></p>
+        <p class="etat" id="m-etat"></p>
+        <p id="m-texte"></p>
+        <div class="actions">
+          <button class="ruban" type="button" id="m-inviter"><span lang="fr">Invite quelqu’un</span><span lang="en">Invite someone</span></button>
+          <button class="lien" type="button" id="m-agenda" hidden><span lang="fr">Mets ça dans mon agenda</span><span lang="en">Add it to my calendar</span></button>
+          <button class="lien" type="button" id="m-annuler"><span lang="fr">Je peux plus venir</span><span lang="en">I can’t come any more</span></button>
+        </div>
+        <p id="m-copie" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="marge bloc">
+  <h2><span lang="fr">Une heure, pas plus</span><span lang="en">One hour, tops</span></h2>
+  <ol class="heure">
+    <li><b>10 h</b><p><span lang="fr">On se retrouve au marché. Tu écris ton prénom sur un bout de ruban bleu et tu le colles sur ton manteau.</span><span lang="en">We meet at the market. You write your first name on a strip of blue tape and stick it on your coat.</span></p></li>
+    <li><b>10 h 05</b><p><span lang="fr">Vous partez à trois avec une mission. Vous marchez, vous regardez, vous jasez.</span><span lang="en">You head off in threes with an errand. You walk, you look around, you talk.</span></p></li>
+    <li><b>10 h 25</b><p><span lang="fr">Tout le monde revient, change de groupe et prend une autre mission.</span><span lang="en">Everyone comes back, swaps groups and takes a new errand.</span></p></li>
+    <li><b>10 h 50</b><p><span lang="fr">C’est fini. Un café si ça te tente. Ton épicerie est faite.</span><span lang="en">Done. Coffee if you feel like it. And your groceries are bought.</span></p></li>
+  </ol>
+</section>
+
+<section class="marge bloc" style="padding-top:0">
+  <div class="regles">
+    <div><h3 lang="fr" class="toujours">Switche pas.</h3><p><span lang="fr">Quelqu’un glisse vers l’anglais? N’importe qui peut le dire.</span><span lang="en">Someone slides into English? Anyone can say it.</span></p></div>
+    <div><h3><span lang="fr">Vole un mot, garde la langue.</span><span lang="en">Steal a word, keep the language.</span></h3><p><span lang="fr">Il te manque un mot? Dis-le en anglais au milieu de ta phrase et continue.</span><span lang="en">Missing a word? Say it in English in the middle of your French sentence and keep going.</span></p></div>
+    <div><h3><span lang="fr">Personne te corrige.</span><span lang="en">Nobody corrects you.</span></h3><p><span lang="fr">Sauf si tu le demandes.</span><span lang="en">Unless you ask them to.</span></p></div>
+  </div>
+</section>
+
+<section class="marge bloc" style="padding-top:0" aria-labelledby="mission-titre">
+  <h2 id="mission-titre"><span lang="fr">Une mission, au hasard</span><span lang="en">An errand, at random</span></h2>
+  <div class="carte" aria-live="polite">
+    <p class="quoi" id="c-quoi"><span lang="fr">Trouvez quelque chose que personne de vous trois a jamais mangé. Décidez qui goûte en premier.</span><span lang="en">Find something none of the three of you has ever eaten. Decide who tries it first.</span></p>
+    <p class="debut"><span lang="fr">Pour commencer : </span><span lang="en">To start: </span><span id="c-debut" lang="fr" class="toujours">« As-tu déjà goûté à ça? »</span></p>
+  </div>
+  <div class="actions">
+    <button class="ruban" type="button" id="c-autre"><span lang="fr">Une autre</span><span lang="en">Another one</span></button>
+    <button class="lien" type="button" id="c-ecoute" hidden><span lang="fr">Écoute-la</span><span lang="en">Hear it in French</span></button>
+    <a href="cartes.html"><span lang="fr">Les 24 missions</span><span lang="en">All 24 errands</span></a>
+  </div>
+</section>
+
+<section class="bas">
+  <div class="marge bloc">
+    <h2 style="max-width:15em"><span lang="fr">Tu parles français? D’habitude, à Fredericton, c’est toi qui switches.</span><span lang="en">Speak French? In Fredericton, you’re usually the one who switches.</span></h2>
+    <p><span lang="fr">Pas le samedi à 10 h. Tu fais ton épicerie comme toujours, et deux personnes te suivent. Rien à préparer, personne à évaluer. Acadie, Québec, Cameroun, Maroc, France : ton français est correct.</span><span lang="en">Not on Saturday at 10. You buy your groceries the way you always do, and two people tag along. Nothing to prepare, nobody to grade. Acadie, Quebec, Cameroon, Morocco, France: your French is the right French.</span></p>
+    <p><span lang="fr">Chaque personne qui parle français ouvre deux places pour des gens qui apprennent. Le problème a même un nom : <a href="https://doi.org/10.7202/1125559ar">le Moncton switch</a>, décrit en 2026 par Shayna-Eve Hébert, de l’Université de Moncton.</span><span lang="en">Every French speaker opens two spots for people who are learning. The problem even has a name: <a href="https://doi.org/10.7202/1125559ar">the Moncton switch</a>, described in 2026 by Shayna-Eve Hébert of the Université de Moncton.</span></p>
+    <p><a class="ruban grand" href="#qui" id="je-parle"><span lang="fr">Je viens</span><span lang="en">I’ll come</span></a></p>
+  </div>
+</section>
+
+<section class="marge bloc">
+  <h2><span lang="fr">Pour que tout le monde soit à l’aise</span><span lang="en">So everyone’s comfortable</span></h2>
+  <ul class="simple">
+    <li><span lang="fr">Toujours au marché, le matin, avec plein de monde autour.</span><span lang="en">Always at the market, in the morning, with plenty of people around.</span></li>
+    <li><span lang="fr">Toujours à trois ou plus. Jamais à deux.</span><span lang="en">Always three or more. Never just two.</span></li>
+    <li><span lang="fr">On change de groupe à la mi-temps : personne reste pris avec personne.</span><span lang="en">Groups change halfway, so nobody’s stuck with anybody.</span></li>
+    <li><span lang="fr">Quelqu’un de responsable reste au point de rencontre toute l’heure. Dis « je change de groupe » et c’est fait, sans explication.</span><span lang="en">Someone in charge stays at the meeting spot the whole hour. Say you’re changing groups and it’s done, no explanation needed.</span></li>
+    <li><span lang="fr">Des prénoms seulement. Pas de profils, pas de photos, pas de messages. Le site dit combien de personnes viennent, jamais qui.</span><span lang="en">First names only. No profiles, no photos, no messages. The site says how many are coming, never who.</span></li>
+    <li><span lang="fr">18 ans et plus. Quelqu’un qui met les autres mal à l’aise revient pas.</span><span lang="en">18 and over. Anyone who makes people uncomfortable doesn’t come back.</span></li>
+    <li><span lang="fr">Quelque chose allait pas? <a href="mailto:kurtrgoddard@gmail.com?subject=Switche%20pas">Écris à Kurt</a>, il organise.</span><span lang="en">Something wasn’t right? <a href="mailto:kurtrgoddard@gmail.com?subject=Switche%20pas">Email Kurt</a>, who runs it.</span></li>
+  </ul>
+</section>
+
+<section class="marge bloc" style="padding-top:0" id="ville">
+  <h2><span lang="fr">Y a déjà du français en ville</span><span lang="en">There’s already French in town</span></h2>
+  <p><span lang="fr">Pas à nous, pas besoin de nous. Vas-y.</span><span lang="en">Not ours, and you don’t need us for it. Go.</span></p>
+  <ul class="ville">
+    <li data-fin="2027-01-15"><b><span lang="fr">Ven. 15 janvier, 17 h</span><span lang="en">Fri. January 15, 5 pm</span></b><a href="https://centre-sainte-anne.nb.ca/spectacles-et-activites/programmation/5-a-7-avec-izabelle-ouellet"><span lang="fr">5 à 7 avec Izabelle Ouellet</span><span lang="en">5 à 7 with Izabelle Ouellet</span></a><span><span lang="fr">Speedbumps, 102, rue Main. Gratuit.</span><span lang="en">Live music at Speedbumps, 102 Main Street. Free.</span></span></li>
+    <li data-fin="2027-01-28"><b><span lang="fr">Jeu. 28 janvier, 19 h 30</span><span lang="en">Thu. January 28, 7:30 pm</span></b><a href="https://centre-sainte-anne.nb.ca/spectacles-et-activites/programmation/damien-robitaille-ultraviolet">Damien Robitaille : Ultraviolet</a><span><span lang="fr">Théâtre Bernard-Poirier, 715, rue Priestman. 28 $.</span><span lang="en">Concert, Théâtre Bernard-Poirier, 715 Priestman Street. $28.</span></span></li>
+    <li data-fin="2027-02-06"><b><span lang="fr">Sam. 6 février, 13 h</span><span lang="en">Sat. February 6, 1 pm</span></b><a href="https://centre-sainte-anne.nb.ca/spectacles-et-activites/programmation/atelier-creatif"><span lang="fr">Atelier de textile avec Alina Karmadanova</span><span lang="en">Textile workshop with Alina Karmadanova</span></a><span><span lang="fr">Musée des beaux-arts Beaverbrook, 703, rue Queen. Gratuit, inscription requise.</span><span lang="en">Beaverbrook Art Gallery, 703 Queen Street. Free, registration required.</span></span></li>
+    <li data-fin="2027-02-12"><b><span lang="fr">Ven. 12 février, 17 h</span><span lang="en">Fri. February 12, 5 pm</span></b><a href="https://centre-sainte-anne.nb.ca/spectacles-et-activites/programmation/5-a-7-avec-fast-eddie-et-les-fembots"><span lang="fr">5 à 7 avec Fast Eddie et les Fembots</span><span lang="en">5 à 7 with Fast Eddie et les Fembots</span></a><span><span lang="fr">Speedbumps, 102, rue Main. Gratuit.</span><span lang="en">Local band, bilingual set, Speedbumps, 102 Main Street. Free.</span></span></li>
+    <li data-fin="2027-03-20"><b><span lang="fr">Sam. 20 mars, 17 h 30</span><span lang="en">Sat. March 20, 5:30 pm</span></b><a href="https://centre-sainte-anne.nb.ca/spectacles-et-activites/programmation/journee-internationale-de-la-francophonie"><span lang="fr">Souper cabane à sucre et Caroline Savoie</span><span lang="en">Sugar-shack supper and Caroline Savoie</span></a><span><span lang="fr">Journée internationale de la Francophonie, Centre communautaire Sainte-Anne, 715, rue Priestman.</span><span lang="en">International Francophonie Day, Centre communautaire Sainte-Anne, 715 Priestman Street.</span></span></li>
+    <li><b><span lang="fr">En semaine</span><span lang="en">Weekdays</span></b><a href="https://www.unb.ca/crf/conversation.html"><span lang="fr">Groupes de conversation, UNB</span><span lang="en">Conversation groups, UNB</span></a><span><span lang="fr">Singer Hall 156, pour la communauté de UNB. L’horaire d’hiver est pas encore affiché : vérifie avant d’y aller.</span><span lang="en">Singer Hall 156, for the UNB community. Winter times aren’t posted yet, so check before you go.</span></span></li>
+    <li><b><span lang="fr">Les lundis</span><span lang="en">Mondays</span></b><a href="https://www.fredericton.ca/recreation-culture/conversational-french-drop"><span lang="fr">Rencontres en français, Ville de Fredericton</span><span lang="en">Conversational French drop-in, City of Fredericton</span></a><span><span lang="fr">50 ans et plus. La session d’automne est finie : vérifie les dates d’hiver.</span><span lang="en">Ages 50 and up. The fall run is over, so check for winter dates.</span></span></li>
+  </ul>
+  <p><span lang="fr">Vérifié le 26 décembre 2026. Il manque quelque chose? <a href="mailto:kurtrgoddard@gmail.com?subject=Du%20fran%C3%A7ais%20en%20ville">Dis-le-nous.</a></span><span lang="en">Checked December 26, 2026. Something missing? <a href="mailto:kurtrgoddard@gmail.com?subject=French%20in%20town">Tell us.</a></span></p>
+</section>
+</main>
+
+<footer class="bas">
+  <div class="marge fin">
+    <p class="liens"><a href="cartes.html"><span lang="fr">Les missions</span><span lang="en">The errands</span></a><a href="privacy.html"><span lang="fr">Vie privée</span><span lang="en">Privacy</span></a><a href="terms.html"><span lang="fr">Conditions</span><span lang="en">Terms</span></a><a href="mailto:kurtrgoddard@gmail.com?subject=Switche%20pas"><span lang="fr">Écrire</span><span lang="en">Email</span></a></p>
+    <p><span lang="fr">Un projet de Kurt Goddard, à Fredericton. Gratuit, sans pub, sans compte.</span><span lang="en">A project by Kurt Goddard, in Fredericton. Free, no ads, no account.</span></p>
+    <p><span lang="fr">Sur le territoire non cédé des Wolastoqiyik, le long du Wolastoq.</span><span lang="en">On the unceded territory of the Wolastoqiyik, along the Wolastoq.</span></p>
+  </div>
+</footer>
+
+<script src="missions.js"></script>
+<script src="liste.js"></script>
+</body>
+</html>

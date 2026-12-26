@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run a Saturday · Switche pas</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="sp.css">
+<style>
+  html[data-l="fr"] body [lang="en"] { display: revert; }
+  main { max-width: 62rem; padding-block: 1.5rem 6rem; }
+  h1 { font-size: clamp(2.4rem, 7vw, 4rem); margin-bottom: 1rem; }
+  .sortie { border-top: .5rem solid var(--rail); padding-block: 1.6rem 2.6rem; margin-top: 2rem; }
+  .sortie h2 { font-size: 2.1rem; }
+  .sortie > * + * { margin-top: 1.1rem; }
+  .compte { font-size: 1.35rem; font-weight: 700; }
+  label.l { font-weight: 700; display: block; }
+  input[type=date], input[type=text], input[type=password], input[type=number], textarea { font: inherit; padding: .55rem .65rem; border: 2px solid var(--encre); background: #fff; color: #12110F; border-radius: 0; width: 100%; }
+  .grille { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); align-items: end; }
+  .plat { background: none; border: 2.5px solid var(--encre); color: inherit; font: inherit; font-weight: 700; padding: .5em 1em; cursor: pointer; }
+  .plat:hover { background: var(--encre); color: var(--mur); }
+  .danger { border-color: var(--alerte); color: var(--alerte); } .danger:hover { background: var(--alerte); color: #fff; }
+  .defile { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: .5rem .8rem .5rem 0; border-top: 2px solid var(--encre); vertical-align: baseline; }
+  td a { overflow-wrap: anywhere; } td:last-child { text-align: right; }
+  .tag { font-weight: 700; color: var(--alerte); }
+  summary { font-weight: 700; cursor: pointer; padding-block: .4rem; } details > * + * { margin-top: .9rem; }
+  #dit { font-weight: 700; min-height: 1.5em; margin-top: 1rem; }
+</style>
+</head>
+<body>
+<main class="marge">
+  <h1>Run a Saturday</h1>
+  <form id="porte">
+    <p>This page is only for you. Enter your operator key once and this browser remembers it.</p>
+    <p style="max-width:28rem;margin-top:1rem"><label class="l" for="cle">Operator key</label><input type="password" id="cle" autocomplete="off"></p>
+    <p style="margin-top:1rem"><button class="ruban" type="submit">Open</button></p>
+  </form>
+  <p id="dit" role="status"></p>
+  <div id="dedans" hidden>
+    <form id="ouvrir" class="actions">
+      <span><label class="l" for="n-date">Add another Saturday</label><input type="date" id="n-date" required></span>
+      <button class="plat" type="submit">Add it</button>
+      <button class="lien" type="button" id="oublier">Forget my key on this browser</button>
+    </form>
+    <div id="sorties"></div>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://tgzouzrqaqpjyqjbveaz.supabase.co/functions/v1/switche-pas', KEY = 'sp_cle', cle = '';
+  var $ = function (i) { return document.getElementById(i); };
+  function el(t, a, kids) { var e = document.createElement(t); Object.keys(a || {}).forEach(function (k) { if (k === 'text') e.textContent = a[k]; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), a[k]); else if (a[k] === true) e.setAttribute(k, ''); else if (a[k] !== false && a[k] != null) e.setAttribute(k, a[k]); }); (kids || []).forEach(function (k) { if (k) e.append(k); }); return e; }
+  function dit(t) { $('dit').textContent = t || ''; }
+  var POURQUOI = { cle: "That key didn't work.", existe: 'There is already an outing on that date.', date: 'That date has passed.', inconnu: 'That one is gone. Reload the page.', serveur: "The server refused that. If you're confirming, set a date first." };
+  function ask(action, data, ok) {
+    dit('Working…');
+    return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-op-key': cle }, body: JSON.stringify({ op: 'admin', action: action, data: data || {} }) })
+      .then(function (r) { return r.json(); }).then(function (r) {
+        if (!r.ok) { dit(POURQUOI[r.raison] || "That didn't work (" + r.raison + ').'); if (r.raison === 'cle') { sortir(); } return false; }
+        try { localStorage.setItem(KEY, cle); } catch (e) {}
+        $('porte').hidden = true; $('dedans').hidden = false; draw(r); dit(ok || ''); return true;
+      }).catch(function () { dit("Can't reach the server. Check your connection and try again."); return false; });
+  }
+  function sortir() { try { localStorage.removeItem(KEY); } catch (e) {} cle = ''; $('porte').hidden = false; $('dedans').hidden = true; $('sorties').textContent = ''; }
+  function day(d, l) { return new Date(d + 'T12:00:00').toLocaleDateString(l || 'en-CA', { weekday: 'long', day: 'numeric', month: 'long', year: l ? undefined : 'numeric' }); }
+  function heureEn(h) { var m = /^(\d{1,2})\s*h\s*(\d{2})?/.exec(h || ''); return m ? (m[1] % 12 || 12) + (m[2] ? ':' + m[2] : '') + (m[1] < 12 ? ' am' : ' pm') : h; }
+
+  /* one message, both languages, sent from the operator's own mail app */
+  function message(s) {
+    var fr = s.date && day(s.date, 'fr-CA'), en = s.date && day(s.date, 'en-CA'), page = 'https://bilingua.app/';
+    if (s.statut === 'annule') return ['Switche pas : annulé ' + (fr || ''), 'Salut!\n\nOn annule' + (fr ? ' ' + fr : '') + ' : pas assez de monde cette fois. Le prochain samedi va être sur ' + page + '\n\n---\n\nHi! We’re calling off' + (en ? ' ' + en : ' this one') + ': not enough people this time. The next Saturday will be at ' + page + '\n'];
+    if (s.statut === 'confirme') return ['Switche pas : c’est confirmé, ' + fr, 'Salut!\n\nC’est confirmé : ' + fr + ', ' + s.heure + '.\n' + s.lieu_fr + (s.note_fr ? '. ' + s.note_fr : '') + '.\n\nApporte ta liste d’épicerie. Tu peux plus venir? Réponds à ce courriel, quelqu’un attend ta place.\n\n---\n\nHi! It’s on: ' + en + ', ' + heureEn(s.heure) + '.\n' + s.lieu_en + (s.note_en || s.note_fr ? '. ' + (s.note_en || s.note_fr) : '') + '.\n\nBring your grocery list. Can’t make it? Reply to this email, someone is waiting for the spot.\n'];
+    return ['Switche pas' + (fr ? ' : ' + fr : ''), 'Salut!\n\n\n---\n\nHi!\n\n'];
+  }
+  function draw(r) {
+    var box = $('sorties'); box.textContent = '';
+    r.sorties.forEach(function (s) {
+      var passe = s.date && s.date < r.aujourdhui, inn = s.gens.filter(function (g) { return g.place === 'dedans'; });
+      var mp = Math.max(0, s.min_parle - s.parle), ma = Math.max(0, s.min_apprend - s.apprend), pret = !mp && !ma;
+      var id = s.id, f = {};
+      function champ(k, label, val, type) { f[k] = el('input', { type: type || 'text', value: val || '', id: k + id }); return el('span', {}, [el('label', { 'class': 'l', 'for': k + id, text: label }), f[k]]); }
+      var statut = { ouvert: 'Taking names', confirme: 'Confirmed', annule: 'Called off' }[s.statut];
+      var mail = message(s), qui = s.statut === 'annule' ? s.gens : inn, bcc = qui.map(function (g) { return g.courriel; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+      var set = function (d, ok) { d.id = id; return ask('modifier', d, ok); };
+      var kids = [
+        el('h2', { text: s.date ? day(s.date) : 'First Saturday, no date yet' }),
+        el('p', { 'class': 'compte', text: (passe ? 'Done' : statut) + '. ' + s.parle + ' who speak French, ' + s.apprend + ' learning' + (s.attente ? ', ' + s.attente + ' waiting' : '') + '.' }),
+        !passe && s.statut !== 'annule' && el('p', { text: pret ? (s.date ? (s.statut === 'confirme' ? 'Everything is set. Email everyone if you haven’t yet.' : 'You have enough people. Confirm it, then email everyone.') : 'You have enough people. Pick a date below.') : 'Still needs ' + [mp && mp + ' more who speak French', ma && ma + ' more learning'].filter(Boolean).join(' and ') + '.' })
+      ];
+      if (!passe) kids.push(el('div', { 'class': 'actions' }, [
+        s.statut !== 'confirme' && s.date && el('button', { 'class': 'ruban', type: 'button', text: s.statut === 'annule' ? 'Put it back on' : 'Confirm it', onclick: function () { set({ statut: 'confirme' }, 'Confirmed. The site says so now. Email everyone next.'); } }),
+        bcc.length > 0 && el('a', { 'class': 'plat', href: 'mailto:?bcc=' + encodeURIComponent(bcc.join(',')) + '&subject=' + encodeURIComponent(mail[0]) + '&body=' + encodeURIComponent(mail[1]), text: 'Email ' + bcc.length + (bcc.length > 1 ? ' people' : ' person') }),
+        bcc.length > 0 && el('button', { 'class': 'lien', type: 'button', text: 'Copy the addresses', onclick: function () { navigator.clipboard.writeText(bcc.join(', ')).then(function () { dit('Copied. Paste them into BCC so nobody sees anyone else.'); }, function () { dit(bcc.join(', ')); }); } }),
+        s.statut !== 'annule' && s.date && el('button', { 'class': 'plat danger', type: 'button', text: 'Call it off', onclick: function () { if (confirm('Call off ' + day(s.date) + '? The site will say so. You still need to email people.')) set({ statut: 'annule' }, 'Called off. Email everyone next.'); } })
+      ]));
+      if (!passe) {
+        var form = el('form', { onsubmit: function (e) { e.preventDefault(); set({ date: f.date.value, heure: f.heure.value, note_fr: f.note_fr.value, note_en: f.note_en.value }, 'Saved.'); } }, [
+          el('div', { 'class': 'grille' }, [champ('date', 'Date', s.date, 'date'), champ('heure', 'Time (like 10 h)', s.heure), champ('note_fr', 'Where to meet, in French', s.note_fr), champ('note_en', 'Where to meet, in English', s.note_en)]),
+          el('p', { style: 'margin-top:.9rem' }, [el('button', { 'class': 'plat', type: 'submit', text: 'Save' })])]);
+        f.note_fr.placeholder = 'Près de la porte de la rue George'; f.note_en.placeholder = 'By the George Street door';
+        kids.push(el('details', s.date ? {} : { open: true }, [el('summary', { text: s.date ? 'Change the date, time or meeting spot' : 'Pick the date' }), form]));
+      }
+      if (passe || (s.date && s.date === r.aujourdhui)) {
+        var a = el('input', { type: 'number', min: 0, max: 500, id: 'vp' + id, value: s.venus_parle }), b = el('input', { type: 'number', min: 0, max: 500, id: 'va' + id, value: s.venus_apprend });
+        kids.push(el('form', { onsubmit: function (e) { e.preventDefault(); ask('venus', { id: id, parle: a.value || null, apprend: b.value || null }, 'Saved. That’s the number that counts.'); } }, [
+          el('p', { text: 'How many actually came? Count heads.' }),
+          el('div', { 'class': 'grille', style: 'margin-top:.7rem' }, [el('span', {}, [el('label', { 'class': 'l', 'for': 'vp' + id, text: 'Speak French' }), a]), el('span', {}, [el('label', { 'class': 'l', 'for': 'va' + id, text: 'Learning' }), b]), el('span', {}, [el('button', { 'class': 'plat', type: 'submit', text: 'Save' })])])]));
+      }
+      if (s.gens.length) kids.push(el('div', { 'class': 'defile' }, [el('table', {}, [
+        el('thead', {}, [el('tr', {}, ['Name', 'Email', 'Side', ''].map(function (t) { return el('th', { scope: 'col', text: t }); }))]),
+        el('tbody', {}, s.gens.map(function (g) { return el('tr', {}, [
+          el('td', {}, [el('b', { text: g.prenom }), g.amene_par && el('span', { text: ' (brought by ' + g.amene_par + ')' })]),
+          el('td', {}, [el('a', { href: 'mailto:' + encodeURIComponent(g.courriel), text: g.courriel }), g['double'] && el('span', { 'class': 'tag', text: ' signed up twice' })]),
+          el('td', { text: g.cote === 'parle' ? 'Speaks French' : g.place === 'attente' ? 'Learning, waiting' : 'Learning' }),
+          el('td', {}, [el('button', { 'class': 'lien', type: 'button', text: 'Remove', 'aria-label': 'Remove ' + g.prenom, onclick: function () { if (confirm('Remove ' + g.prenom + '? Their details are deleted. They are not told.')) ask('retirer', { personne: g.id }, 'Removed.'); } })])]); }))])]));
+      else if (!passe) kids.push(el('p', { text: 'Nobody on the list yet.' }));
+      box.append(el('section', { 'class': 'sortie' }, kids));
+    });
+  }
+  $('porte').addEventListener('submit', function (e) { e.preventDefault(); cle = $('cle').value.trim(); if (cle) ask('liste'); });
+  $('oublier').addEventListener('click', function () { sortir(); $('cle').value = ''; dit('Forgotten.'); });
+  $('ouvrir').addEventListener('submit', function (e) { e.preventDefault(); var d = $('n-date').value; if (new Date(d + 'T12:00:00').getDay() !== 6 && !confirm('That isn’t a Saturday, and the market is only open Saturdays. Add it anyway?')) return; ask('ouvrir', { date: d }, 'Added.').then(function (ok) { if (ok) $('n-date').value = ''; }); });
+  try { cle = localStorage.getItem(KEY) || ''; } catch (e) {}
+  if (cle) { $('cle').value = cle; ask('liste'); }
+})();
+</script>
+</body>
+</html>
