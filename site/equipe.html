@@ -17,7 +17,7 @@
   .sortie > * + * { margin-top: 1.1rem; }
   .compte { font-size: 1.35rem; font-weight: 700; }
   label.l { font-weight: 700; display: block; }
-  input[type=date], input[type=text], input[type=password], input[type=number], textarea { font: inherit; padding: .55rem .65rem; border: 2px solid var(--encre); background: #fff; color: #12110F; border-radius: 0; width: 100%; }
+  input[type=date], input[type=text], input[type=password], input[type=tel], input[type=number], textarea { font: inherit; padding: .55rem .65rem; border: 2px solid var(--encre); background: #fff; color: #12110F; border-radius: 0; width: 100%; }
   .grille { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); align-items: end; }
   .plat { text-decoration: none; background: none; border: 2.5px solid var(--encre); color: inherit; font: inherit; font-weight: 700; padding: .5em 1em; cursor: pointer; }
   .plat:hover { background: var(--encre); color: var(--mur); }
@@ -25,7 +25,7 @@
   .defile { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; }
   th, td { text-align: left; padding: .5rem .8rem .5rem 0; border-top: 2px solid var(--encre); vertical-align: baseline; }
-  td a { overflow-wrap: anywhere; } td:last-child { text-align: right; }
+  td a { overflow-wrap: anywhere; } td:last-child { text-align: right; white-space: nowrap; } td .lien + .lien { margin-left: 1rem; }
   .tag { font-weight: 700; color: var(--alerte); }
   summary { font-weight: 700; cursor: pointer; padding-block: .4rem; } details > * + * { margin-top: .9rem; }
   #dit { font-weight: 700; min-height: 1.5em; margin-block: 1rem; }
@@ -42,10 +42,24 @@
   <p id="dit" role="status"></p>
   <div id="dedans" hidden>
     <form id="ouvrir" class="actions">
-      <span><label class="l" for="n-date">Add another Saturday</label><input type="date" id="n-date" required></span>
-      <button class="plat" type="submit">Add it</button>
+      <span class="actions" id="ajout"><span><label class="l" for="n-date">Add another Saturday</label><input type="date" id="n-date" required></span>
+      <button class="plat" type="submit">Add it</button></span>
       <button class="lien" type="button" id="oublier">Forget my key on this browser</button>
     </form>
+    <details>
+      <summary>How to run the hour</summary>
+      <ul class="simple">
+        <li><b>By Thursday night,</b> confirm it here or call it off, then email everyone. Not confirmed by midnight? The date comes off the site by itself, but only you can email people.</li>
+        <li><b>Bring</b> a roll of blue painter’s tape, a marker, and the <a href="cartes.html">printed cards</a>.</li>
+        <li><b>9:45.</b> Stand at the meeting spot with a strip of tape on your coat, so people can find you.</li>
+        <li><b>10:00.</b> Tape and names. Then say it out loud: « Bienvenue! On part à trois, avec une mission. Si vous passez à l’anglais, quelqu’un va dire “switche pas”. S’il vous manque un mot, dites-le en anglais et continuez. On se retrouve ici à 10 h 25. »</li>
+        <li><b>Groups.</b> One French speaker each. Numbers don’t work out? Make a group of four. Never two.</li>
+        <li><b>You stay put</b> the whole hour, so anyone who wants to change groups or leave knows where to go.</li>
+        <li><b>10:25.</b> Everyone swaps and takes a new card. Split up friends and couples.</li>
+        <li><b>10:50.</b> Thank the French speakers by name. Ask who’s in for next time, and count heads for this page.</li>
+        <li><b>If someone is out of line,</b> ask them to leave, then use “Remove and flag” here so this page warns you if they sign up again. You don’t owe them a debate. In danger: 911.</li>
+      </ul>
+    </details>
     <div id="sorties"></div>
   </div>
 </main>
@@ -56,7 +70,7 @@
   var $ = function (i) { return document.getElementById(i); };
   function el(t, a, kids) { var e = document.createElement(t); Object.keys(a || {}).forEach(function (k) { if (k === 'text') e.textContent = a[k]; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), a[k]); else if (a[k] === true) e.setAttribute(k, ''); else if (a[k] !== false && a[k] != null) e.setAttribute(k, a[k]); }); (kids || []).forEach(function (k) { if (k) e.append(k); }); return e; }
   function dit(t) { $('dit').textContent = t || ''; }
-  var POURQUOI = { cle: "That key didn't work.", existe: 'There is already an outing on that date.', date: 'That date has passed.', inconnu: 'That one is gone. Reload the page.', serveur: "The server refused that. If you're confirming, set a date first." };
+  var POURQUOI = { cle: "That key didn't work.", existe: 'There is already an outing on that date.', date: 'Pick a date that hasn’t passed.', trop_tard: 'That’s too soon. People need at least two days’ notice.', sans_date: 'There’s already a list with no date. Give that one the date instead.', lieu: 'Say where to meet first. The market is busy and people need to find you.', inconnu: 'That one is gone. Reload the page.', serveur: "The server refused that. If you're confirming, set a date first." };
   function ask(action, data, ok) {
     dit('Working…');
     return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-op-key': cle }, body: JSON.stringify({ op: 'admin', action: action, data: data || {} }) })
@@ -68,39 +82,53 @@
   }
   function sortir() { try { localStorage.removeItem(KEY); } catch (e) {} cle = ''; $('porte').hidden = false; $('dedans').hidden = true; $('sorties').textContent = ''; }
   function day(d, l) { return new Date(d + 'T12:00:00').toLocaleDateString(l || 'en-CA', { weekday: 'long', day: 'numeric', month: 'long', year: l ? undefined : 'numeric' }); }
+  function samedi(d) { return !d || new Date(d + 'T12:00:00').getDay() === 6 || confirm('That isn’t a Saturday, and the market is only open Saturdays. Use it anyway?'); }
   function heureEn(h) { var m = /^(\d{1,2})\s*h\s*(\d{2})?/.exec(h || ''); return m ? (m[1] % 12 || 12) + (m[2] ? ':' + m[2] : '') + (m[1] < 12 ? ' am' : ' pm') : h; }
 
   /* one message, both languages, sent from the operator's own mail app */
-  function message(s) {
+  function message(s, passe, pret) {
     var fr = s.date && day(s.date, 'fr-CA').replace(/ 1 /, ' 1er '), en = s.date && day(s.date, 'en-CA'), page = 'https://bilingua.app/';
-    if (s.statut === 'annule') return ['Switche pas : ' + (fr ? 'la sortie du ' + fr + ' est annulée' : 'sortie annulée'), 'Salut!\n\nOn annule la sortie' + (fr ? ' du ' + fr : '') + ' : pas assez de monde cette fois. La prochaine date va être affichée ici : ' + page + '\n\n---\n\nHi! We’re calling off' + (en ? ' ' + en : ' this one') + ': not enough people this time. The next Saturday will be at ' + page + '\n'];
-    if (s.statut === 'confirme') return ['Switche pas : c’est confirmé, ' + fr, 'Salut!\n\nC’est confirmé : ' + fr + ', ' + s.heure + '.\n' + s.lieu_fr + (s.note_fr ? '. ' + s.note_fr : '') + '.\n\nApporte ta liste d’épicerie. Finalement, tu peux pas venir? Réponds à ce courriel' + (s.attente ? ', quelqu’un attend ta place' : '') + '. Sinon, à samedi!\n\n---\n\nHi! It’s on: ' + en + ', ' + heureEn(s.heure) + '.\n' + s.lieu_en + (s.note_en || s.note_fr ? '. ' + (s.note_en || s.note_fr) : '') + '.\n\nBring your grocery list. Can’t make it? Reply to this email' + (s.attente ? ', someone is waiting for the spot' : '') + '.\n'];
-    return ['Switche pas' + (fr ? ' : ' + fr : ''), 'Salut!\n\n\n---\n\nHi!\n\n'];
+    if (s.annule_le && !s.date) { var af = day(s.annule_le, 'fr-CA').replace(/ 1 /, ' 1er '), ae = day(s.annule_le, 'en-CA');
+      return ['Switche pas : la sortie du ' + af + ' est annulée', 'Salut!\n\nOn annule la sortie du ' + af + '. Tu restes sur la liste et on t’écrit dès qu’il y a une nouvelle date. Tu veux t’enlever? Réponds à ce courriel.\n\n---\n\nHi! We’re calling off ' + ae + '. You stay on the list and we’ll email you as soon as there’s a new date. Want off the list? Just reply.\n']; }
+    if (passe) return ['Switche pas : la prochaine fois', 'Salut!\n\nMerci pour samedi. On prend déjà des noms pour la prochaine fois : ' + page + '\n\nTu connais quelqu’un qui parle français et à qui tu parles toujours en anglais? Amène cette personne.\n\n---\n\nHi! Thanks for Saturday. We’re already taking names for next time: ' + page + '\n\nKnow someone who speaks French that you only ever talk to in English? Bring them.\n'];
+    if (s.statut === 'confirme') return ['Switche pas : c’est confirmé, ' + fr, 'Salut!\n\nC’est confirmé : ' + fr + ', ' + s.heure + '.\n' + s.lieu_fr + (s.note_fr ? '. ' + s.note_fr : '') + '.\n\nApporte ta liste d’épicerie. Finalement, tu peux pas venir? Réponds à ce courriel' + (s.attente ? ', quelqu’un attend ta place' : '') + '. Sinon, à samedi!' + (s.tel ? '\n\nTu nous trouves pas sur place? Appelle ou texte Kurt : ' + s.tel : '') + '\n\n---\n\nHi! It’s on: ' + en + ', ' + heureEn(s.heure) + '.\n' + s.lieu_en + (s.note_en || s.note_fr ? '. ' + (s.note_en || s.note_fr) : '') + '.\n\nBring your grocery list. Can’t make it? Reply to this email' + (s.attente ? ', someone is waiting for the spot' : '') + '.' + (s.tel ? '\n\nCan’t find us that morning? Call or text Kurt: ' + s.tel : '') + '\n'];
+    var lf = s.limite && day(s.limite, 'fr-CA').replace(/ 1 /, ' 1er '), le = s.limite && day(s.limite, 'en-CA');
+    if (s.date) return ['Switche pas : ' + fr + ', peux-tu venir?', 'Salut!\n\nOn propose le ' + fr + ', ' + s.heure + ', au marché Boyce. Peux-tu venir? Réponds oui ou non à ce courriel.\n\nC’est pas encore confirmé. On décide au plus tard le ' + lf + ', et on t’écrit dans les deux cas.\n\n---\n\nHi! We’re proposing ' + en + ', ' + heureEn(s.heure) + ', at the Boyce Market. Can you come? Reply yes or no to this email.\n\nIt isn’t confirmed yet. We decide by ' + le + ', and we’ll email you either way.\n'];
+    if (pret) return ['Switche pas : quels samedis te vont?', 'Salut!\n\nOn a assez de monde! Quels samedis matin te vont dans les prochaines semaines? Réponds à ce courriel et on choisit la date.\n\n---\n\nHi! We have enough people! Which Saturday mornings work for you in the next few weeks? Reply to this email and we’ll pick the date.\n'];
+    return ['Switche pas : il manque encore du monde', 'Salut!\n\nT’es sur la liste, et il nous manque encore du monde pour choisir une date. Tu connais quelqu’un qui parle français? Envoie-lui ton lien : ouvre ' + page + ' et appuie sur « Invite quelqu’un ».\n\n---\n\nHi! You’re on the list, and we still need a few more people before we pick a date. Know someone who speaks French? Send them your link: open ' + page + ' and press “Invite someone”.\n'];
   }
   function draw(r) {
     var box = $('sorties'); box.textContent = '';
+    /* a second list with no date would split people between the two */
+    $('ajout').hidden = r.sorties.some(function (s) { return !s.date; });
     r.sorties.forEach(function (s) {
       var passe = s.date && s.date < r.aujourdhui, inn = s.gens.filter(function (g) { return g.place === 'dedans'; });
-      var mp = Math.max(0, s.min_parle - s.parle), ma = Math.max(0, s.min_apprend - s.apprend), pret = !mp && !ma;
+      var np = s.vrais_parle, na = s.vrais_apprend, mp = Math.max(0, s.min_parle - np), ma = Math.max(0, s.min_apprend - na), pret = !mp && !ma;
       var id = s.id, f = {};
       function champ(k, label, val, type) { f[k] = el('input', { type: type || 'text', value: val || '', id: k + id }); return el('span', {}, [el('label', { 'class': 'l', 'for': k + id, text: label }), f[k]]); }
-      var statut = { ouvert: 'Taking names', confirme: 'Confirmed', annule: 'Called off' }[s.statut];
-      var mail = message(s), qui = s.statut === 'annule' ? s.gens : inn, bcc = qui.map(function (g) { return g.courriel; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+      var statut = s.statut === 'confirme' ? 'Confirmed' : 'Taking names', off = s.annule_le && !s.date;
+      var mail = message(s, passe, pret), qui = off || passe ? s.gens : inn, bcc = qui.map(function (g) { return g.courriel; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
       var set = function (d, ok) { d.id = id; return ask('modifier', d, ok); };
       var kids = [
-        el('h2', { text: s.date ? day(s.date) : 'First Saturday, no date yet' }),
-        el('p', { 'class': 'compte', text: (passe ? 'Done' : statut) + '. ' + s.parle + ' who speak French, ' + s.apprend + ' learning' + (s.attente ? ', ' + s.attente + ' waiting' : '') + '.' }),
-        !passe && s.statut !== 'annule' && el('p', { text: pret ? (s.date ? (s.statut === 'confirme' ? 'Everything is set. Email everyone if you haven’t yet.' : 'You have enough people. Confirm it, then email everyone.') : 'You have enough people. Pick a date below.') : 'Still needs ' + [mp && mp + ' more who speak French', ma && ma + ' more learning'].filter(Boolean).join(' and ') + '.' })
+        el('h2', { text: s.date ? day(s.date) : (s.premier ? 'First' : 'Next') + ' Saturday, no date yet' }),
+        el('p', { 'class': 'compte', text: (passe ? 'Done' : statut) + '. ' + np + ' who speak French, ' + na + ' learning' + (s.attente ? ', ' + s.attente + ' waiting' : '') + '.' }),
+        off && el('p', { text: day(s.annule_le) + ' is off. Everyone is still on the list. Email them if you haven’t yet.' }),
+        s.gens.some(function (g) { return g.signale; }) && el('p', { 'class': 'tag', text: 'Someone you flagged has signed up again. They’re marked in the table below.' }),
+        !passe && el('p', { text: pret ? (s.date ? (s.statut === 'confirme' ? 'Everything is set. Email everyone if you haven’t yet.' : 'You have enough people. Confirm it, then email everyone.') : 'You have enough people. Pick a date below.') : 'Still needs ' + [mp && mp + ' more who speak French', ma && ma + ' more learning'].filter(Boolean).join(' and ') + '.' }),
+        !passe && s.date && s.statut !== 'confirme' && el('p', { text: 'Decide by ' + day(s.limite) + '. If it isn’t confirmed by midnight that night, the date comes off the site by itself and everyone stays on the list. You’d still need to email them.' })
       ];
-      if (!passe) kids.push(el('div', { 'class': 'actions' }, [
-        s.statut !== 'confirme' && s.date && el('button', { 'class': 'ruban', type: 'button', text: s.statut === 'annule' ? 'Put it back on' : 'Confirm it', onclick: function () { set({ statut: 'confirme' }, 'Confirmed. The site says so now. Email everyone next.'); } }),
-        bcc.length > 0 && el('a', { 'class': 'plat', href: 'mailto:?bcc=' + encodeURIComponent(bcc.join(',')) + '&subject=' + encodeURIComponent(mail[0]) + '&body=' + encodeURIComponent(mail[1]), text: 'Email ' + bcc.length + (bcc.length > 1 ? ' people' : ' person') }),
+      kids.push(el('div', { 'class': 'actions' }, [ 
+        !passe && s.statut !== 'confirme' && s.date && el('button', { 'class': 'ruban', type: 'button', text: 'Confirm it', onclick: function () {
+          if (!s.note_fr) { dit(POURQUOI.lieu); var dt = f.note_fr.closest('details'); dt.open = true; f.note_fr.focus(); return; }
+          if (!pret && !confirm('You don’t have enough people yet. Confirm it anyway?')) return;
+          set({ statut: 'confirme' }, 'Confirmed. The site says so now. Email everyone next.'); } }),
+        bcc.length > 0 && el('a', { 'class': 'plat', href: 'mailto:?bcc=' + encodeURIComponent(bcc.join(',')) + '&subject=' + encodeURIComponent(mail[0]) + '&body=' + encodeURIComponent(mail[1]), text: (passe ? 'Invite ' + bcc.length + (bcc.length > 1 ? ' people' : ' person') + ' back' : 'Email ' + bcc.length + (bcc.length > 1 ? ' people' : ' person')) }),
         bcc.length > 0 && el('button', { 'class': 'lien', type: 'button', text: 'Copy the addresses', onclick: function () { navigator.clipboard.writeText(bcc.join(', ')).then(function () { dit('Copied. Paste them into BCC so nobody sees anyone else.'); }, function () { dit(bcc.join(', ')); }); } }),
-        s.statut !== 'annule' && s.date && el('button', { 'class': 'plat danger', type: 'button', text: 'Call it off', onclick: function () { if (confirm('Call off ' + day(s.date) + '? The site will say so. You still need to email people.')) set({ statut: 'annule' }, 'Called off. Email everyone next.'); } })
+        !passe && s.date && el('button', { 'class': 'plat danger', type: 'button', text: 'Call it off', onclick: function () { if (confirm('Call off ' + day(s.date) + '? The date comes off the site and everyone stays on the list for the next one. You still need to email them.')) ask('annuler', { id: id }, 'Called off. Email everyone next.'); } })
       ]));
       if (!passe) {
-        var form = el('form', { onsubmit: function (e) { e.preventDefault(); set({ date: f.date.value, heure: f.heure.value, note_fr: f.note_fr.value, note_en: f.note_en.value }, 'Saved.'); } }, [
-          el('div', { 'class': 'grille' }, [champ('date', 'Date', s.date, 'date'), champ('heure', 'Time (like 10 h)', s.heure), champ('note_fr', 'Where to meet, in French', s.note_fr), champ('note_en', 'Where to meet, in English', s.note_en)]),
+        var form = el('form', { onsubmit: function (e) { e.preventDefault(); if (f.date.value !== s.date && !samedi(f.date.value)) return; set({ date: f.date.value, heure: f.heure.value, note_fr: f.note_fr.value, note_en: f.note_en.value, tel: f.tel.value }, 'Saved.'); } }, [
+          el('div', { 'class': 'grille' }, [champ('date', 'Date', s.date, 'date'), champ('heure', 'Time (like 10 h)', s.heure), champ('note_fr', 'Where to meet, in French', s.note_fr), champ('note_en', 'Where to meet, in English', s.note_en), champ('tel', 'Your phone that morning (goes in the email, never on the site)', s.tel, 'tel')]),
           el('p', { style: 'margin-top:.9rem' }, [el('button', { 'class': 'plat', type: 'submit', text: 'Save' })])]);
         f.note_fr.placeholder = 'Près de la porte de la rue George'; f.note_en.placeholder = 'By the George Street door';
         kids.push(el('details', s.date ? {} : { open: true }, [el('summary', { text: s.date ? 'Change the date, time or meeting spot' : 'Pick the date' }), form]));
@@ -115,16 +143,18 @@
         el('thead', {}, [el('tr', {}, ['Name', 'Email', 'Side', ''].map(function (t) { return el('th', { scope: 'col', text: t }); }))]),
         el('tbody', {}, s.gens.map(function (g) { return el('tr', {}, [
           el('td', {}, [el('b', { text: g.prenom }), g.amene_par && el('span', { text: ' (brought by ' + g.amene_par + ')' })]),
-          el('td', {}, [el('a', { href: 'mailto:' + encodeURIComponent(g.courriel), text: g.courriel }), g['double'] && el('span', { 'class': 'tag', text: ' signed up twice' })]),
+          el('td', {}, [el('a', { href: 'mailto:' + encodeURIComponent(g.courriel), text: g.courriel }), g['double'] && el('span', { 'class': 'tag', text: ' signed up twice' }), g.signale && el('span', { 'class': 'tag', text: ' you flagged this address' })]),
           el('td', { text: g.cote === 'parle' ? 'Speaks French' : g.place === 'attente' ? 'Learning, waiting' : 'Learning' }),
-          el('td', {}, [el('button', { 'class': 'lien', type: 'button', text: 'Remove', 'aria-label': 'Remove ' + g.prenom, onclick: function () { if (confirm('Remove ' + g.prenom + '? Their details are deleted. They are not told.')) ask('retirer', { personne: g.id }, 'Removed.'); } })])]); }))])]));
+          el('td', {}, [false, true].map(function (flag) { return el('button', { 'class': 'lien', type: 'button', text: flag ? 'Remove and flag' : 'Remove', 'aria-label': (flag ? 'Remove and flag ' : 'Remove ') + g.prenom, onclick: function () {
+            if (!confirm(flag ? 'Remove ' + g.prenom + ' and flag the address? Their details are deleted. A scrambled fingerprint of the email is kept for a year, so this page warns you if they sign up again. They are not told.' : 'Remove ' + g.prenom + '? Their details are deleted. They are not told.')) return;
+            ask('retirer', { personne: g.id, signaler: flag }, 'Removed.' + (s.attente && g.place === 'dedans' && !passe ? ' If someone was waiting, they may have the spot now. Check the table and let them know.' : '')); } }); }))]); }))])]));
       else if (!passe) kids.push(el('p', { text: 'Nobody on the list yet.' }));
       box.append(el('section', { 'class': 'sortie' }, kids));
     });
   }
   $('porte').addEventListener('submit', function (e) { e.preventDefault(); cle = $('cle').value.trim(); if (cle) ask('liste'); });
   $('oublier').addEventListener('click', function () { sortir(); $('cle').value = ''; dit('Forgotten.'); });
-  $('ouvrir').addEventListener('submit', function (e) { e.preventDefault(); var d = $('n-date').value; if (new Date(d + 'T12:00:00').getDay() !== 6 && !confirm('That isn’t a Saturday, and the market is only open Saturdays. Add it anyway?')) return; ask('ouvrir', { date: d }, 'Added.').then(function (ok) { if (ok) $('n-date').value = ''; }); });
+  $('ouvrir').addEventListener('submit', function (e) { e.preventDefault(); var d = $('n-date').value; if (!samedi(d)) return; ask('ouvrir', { date: d }, 'Added.').then(function (ok) { if (ok) $('n-date').value = ''; }); });
   try { cle = localStorage.getItem(KEY) || ''; } catch (e) {}
   if (cle) { $('cle').value = cle; ask('liste'); }
 })();

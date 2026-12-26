@@ -61,17 +61,21 @@
     var s = sortie, mp = Math.max(0, s.min_parle - s.parle), ma = Math.max(0, s.min_apprend - s.apprend), m = manque(mp, ma);
     var lieuFr = s.lieu_fr + (s.note_fr ? '. ' + s.note_fr : ''), lieuEn = s.lieu_en + (s.note_en || s.note_fr ? '. ' + (s.note_en || s.note_fr) : '');
     if (s.date) both($('s-titre'), cap(jour(s.date, 'fr')) + ', ' + s.heure, cap(jour(s.date, 'en')) + ', ' + heureEn(s.heure));
+    else if (s.premier === false) both($('s-titre'), 'Le prochain samedi', 'The next Saturday');
     else both($('s-titre'), 'Le premier samedi', 'The first Saturday');
 
-    if (s.statut === 'annule') both($('s-texte'), 'Annulé. On se reprend un autre samedi.', "Called off. We’ll do another Saturday.");
-    else if (s.statut === 'confirme') both($('s-texte'), 'C’est confirmé. ' + lieuFr + '.', "It’s on. " + lieuEn + '.');
-    else if (mp || ma) {
-      if (s.date) both($('s-texte'), 'Il manque encore ' + m[0] + '. Si on trouve pas assez de monde, on annule et on t’écrit. ' + lieuFr + '.', 'We still need ' + m[1] + ". If we don’t get there, we call it off and email you. " + lieuEn + '.');
-      else both($('s-texte'), 'Il manque encore ' + m[0] + '. Dès qu’on a assez de monde, on choisit la date et on t’écrit.', 'We still need ' + m[1] + '. Once we have enough, we pick the date and email you.');
-    } else both($('s-texte'), s.date ? 'On a assez de monde. On t’écrit pour confirmer. ' + lieuFr + '.' : 'On a assez de monde! On choisit la date et on t’écrit.', s.date ? "We have enough. We’ll email you to confirm. " + lieuEn + '.' : "We have enough! We’re picking the date and we’ll email you.");
+    var off = s.annule_le && !s.date, offFr = off ? 'La sortie du ' + jour(s.annule_le, 'fr') + ' est annulée. ' : '', offEn = off ? cap(jour(s.annule_le, 'en')) + ' is called off. ' : '';
+    var avantFr = s.limite ? 'On décide au plus tard le ' + jour(s.limite, 'fr') + '. ' : '', avantEn = s.limite ? 'We decide by ' + jour(s.limite, 'en') + '. ' : '';
+    if (s.statut === 'confirme') {
+      var f = mp && manque(mp, 0);
+      both($('s-texte'), f ? 'C’est confirmé, mais il nous manque ' + f[0] + '. Tu connais quelqu’un? ' + lieuFr + '.' : 'C’est confirmé. ' + lieuFr + '.', f ? 'It’s on, but we’re short ' + f[1] + '. Know someone? ' + lieuEn + '.' : 'It’s on. ' + lieuEn + '.');
+    } else if (mp || ma) {
+      if (s.date) both($('s-texte'), 'Pas encore confirmé : il manque ' + m[0] + '. ' + avantFr + 'Si on trouve pas assez de monde, on annule et on t’écrit. ' + lieuFr + '.', 'Not confirmed yet: we need ' + m[1] + '. ' + avantEn + 'If we don’t find enough people, we call it off and email you. ' + lieuEn + '.');
+      else both($('s-texte'), offFr + 'Il manque encore ' + m[0] + '. Dès qu’on a assez de monde, on choisit la date et on t’écrit.', offEn + 'We still need ' + m[1] + '. Once we have enough, we pick the date and email you.');
+    } else if (s.date) both($('s-texte'), 'On a assez de monde, mais c’est pas encore confirmé. ' + avantFr + 'On t’écrit dans les deux cas. ' + lieuFr + '.', 'We have enough people, but it’s not confirmed yet. ' + avantEn + 'We email you either way. ' + lieuEn + '.');
+    else both($('s-texte'), offFr + 'On a assez de monde! On choisit la date et on t’écrit.', offEn + 'We have enough! We’re picking the date and we’ll email you.');
 
-    var annule = s.statut === 'annule';
-    $('rangs').hidden = annule; $('inscrire').hidden = !!moi || annule;
+    $('rangs').hidden = false; $('inscrire').hidden = !!moi;
     both($('r-parle'), 'Parlent français : ' + s.parle, 'Speak French: ' + s.parle);
     both($('r-apprend'), 'Apprennent : ' + s.apprend + (s.attente ? ', et ' + s.attente + ' en attente' : ''), 'Learning: ' + s.apprend + (s.attente ? ', and ' + s.attente + ' waiting' : ''));
     rang($('p-parle'), s.parle, s.min_parle, moi && moi.cote === 'parle');
@@ -83,9 +87,8 @@
     $('moi').hidden = !moi; if (!moi) return;
     var s = sortie;
     $('m-nom').textContent = moi.prenom;
-    $('m-inviter').hidden = s.statut === 'annule';
-    $('m-agenda').hidden = !(s.date && s.statut !== 'annule' && moi.place === 'dedans');
-    if (s.statut === 'annule') { both($('m-etat'), 'Cette sortie est annulée.', 'This outing is called off.'); both($('m-texte'), 'Désolé. La prochaine date va être affichée ici.', 'Sorry. The next date will be posted here.'); return; }
+    $('m-agenda').hidden = !(s.date && moi.place === 'dedans');
+    if (s.annule_le && !s.date) { both($('m-etat'), cap(jour(s.annule_le, 'fr')) + ', c’est annulé. T’es encore sur la liste.', cap(jour(s.annule_le, 'en')) + " is off. You’re still on the list."); both($('m-texte'), 'On t’écrit dès qu’il y a une nouvelle date.', "We’ll email you as soon as there’s a new date."); return; }
     if (moi.place === 'attente') {
       both($('m-etat'), 'T’es en attente.', "You’re on the waiting list.");
       both($('m-texte'), 'Les places s’ouvrent quand du monde qui parle français s’inscrit. Tu connais quelqu’un? Envoie-lui ton lien. Si cette personne s’inscrit, t’as ta place toi aussi.', "Spots open when people who speak French sign up. Know someone? Send them your link. If they sign up, you’re in too.");
@@ -171,7 +174,7 @@
       if (r && r.raison === 'inconnu') { put(KEY, null); moi = null; }
       return call().then(function (n) {
         if (!n.ok) throw 0;
-        sortie = n.sorties.filter(function (s) { return s.statut !== 'annule'; })[0] || n.sorties[0] || null;
+        sortie = n.sorties[0] || null;
         if (sortie) peindre();
         else { both($('s-titre'), 'Pas de samedi prévu', 'No Saturday planned'); both($('s-texte'), 'Reviens bientôt.', 'Check back soon.'); $('inscrire').hidden = true; }
       });
@@ -180,7 +183,6 @@
     });
   }
 
-  if (avec) { $('invite-mot').hidden = false; document.querySelector('[name=cote][value=parle]').checked = true; }
   $('je-parle').addEventListener('click', function () { document.querySelector('[name=cote][value=parle]').checked = true; });
 
   /* events that have passed take themselves down */
@@ -195,5 +197,15 @@
   $('c-autre').addEventListener('click', function () { var k; do { k = Math.floor(Math.random() * M.length); } while (k === n && M.length > 1); n = k; both($('c-quoi'), M[n].fr, M[n].en); $('c-debut').textContent = '«\u00a0' + M[n].d + '\u00a0»'; });
   $('c-ecoute').addEventListener('click', function () { dis(M[n].fr + ' ' + M[n].d); });
 
-  charger();
+  /* an invitation: only if the link is real, and the pitch depends on who sent it */
+  var lu = charger();
+  if (avec) Promise.all([call({ op: 'invite', code: avec }), lu]).then(function (x) {
+    if (!x[0].ok) { avec = ''; return; }
+    if (moi) return;
+    $('invite-haut').hidden = false;
+    if (x[0].de !== 'apprend') return;
+    both($('dit'), 'Cette personne apprend le français, et toi, tu le parles. Une heure, un samedi matin au marché Boyce : tu fais ton épicerie avec deux personnes de plus. Rien à préparer. C’est gratuit.',
+      'They’re learning French, and you speak it. One hour, one Saturday morning at the Boyce Market: you do your groceries with two extra people. Nothing to prepare. It’s free.');
+    if (!document.querySelector('[name=cote]:checked')) document.querySelector('[name=cote][value=parle]').checked = true;
+  }).catch(function () {});
 })();
