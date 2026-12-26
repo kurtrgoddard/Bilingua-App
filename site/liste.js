@@ -125,7 +125,7 @@
       .then(function (r) {
         if (!r.ok) return erreur(MOTS[r.raison] ? r.raison : 'panne');
         moi = r; sortie = r.sortie; put(KEY, r.jeton); f.reset(); peindre();
-        $('moi').focus({ preventScroll: true }); $('moi').scrollIntoView({ block: 'nearest' });
+        $('moi').focus({ preventScroll: true }); $('moi').scrollIntoView({ block: 'start' });
       }).catch(function () { erreur('panne'); }).then(function () { $('envoyer').disabled = false; });
   });
 

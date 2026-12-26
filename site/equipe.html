@@ -19,7 +19,7 @@
   label.l { font-weight: 700; display: block; }
   input[type=date], input[type=text], input[type=password], input[type=number], textarea { font: inherit; padding: .55rem .65rem; border: 2px solid var(--encre); background: #fff; color: #12110F; border-radius: 0; width: 100%; }
   .grille { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); align-items: end; }
-  .plat { background: none; border: 2.5px solid var(--encre); color: inherit; font: inherit; font-weight: 700; padding: .5em 1em; cursor: pointer; }
+  .plat { text-decoration: none; background: none; border: 2.5px solid var(--encre); color: inherit; font: inherit; font-weight: 700; padding: .5em 1em; cursor: pointer; }
   .plat:hover { background: var(--encre); color: var(--mur); }
   .danger { border-color: var(--alerte); color: var(--alerte); } .danger:hover { background: var(--alerte); color: #fff; }
   .defile { overflow-x: auto; }
@@ -28,7 +28,7 @@
   td a { overflow-wrap: anywhere; } td:last-child { text-align: right; }
   .tag { font-weight: 700; color: var(--alerte); }
   summary { font-weight: 700; cursor: pointer; padding-block: .4rem; } details > * + * { margin-top: .9rem; }
-  #dit { font-weight: 700; min-height: 1.5em; margin-top: 1rem; }
+  #dit { font-weight: 700; min-height: 1.5em; margin-block: 1rem; }
 </style>
 </head>
 <body>
@@ -74,7 +74,7 @@
   function message(s) {
     var fr = s.date && day(s.date, 'fr-CA'), en = s.date && day(s.date, 'en-CA'), page = 'https://bilingua.app/';
     if (s.statut === 'annule') return ['Switche pas : annulé ' + (fr || ''), 'Salut!\n\nOn annule' + (fr ? ' ' + fr : '') + ' : pas assez de monde cette fois. Le prochain samedi va être sur ' + page + '\n\n---\n\nHi! We’re calling off' + (en ? ' ' + en : ' this one') + ': not enough people this time. The next Saturday will be at ' + page + '\n'];
-    if (s.statut === 'confirme') return ['Switche pas : c’est confirmé, ' + fr, 'Salut!\n\nC’est confirmé : ' + fr + ', ' + s.heure + '.\n' + s.lieu_fr + (s.note_fr ? '. ' + s.note_fr : '') + '.\n\nApporte ta liste d’épicerie. Tu peux plus venir? Réponds à ce courriel, quelqu’un attend ta place.\n\n---\n\nHi! It’s on: ' + en + ', ' + heureEn(s.heure) + '.\n' + s.lieu_en + (s.note_en || s.note_fr ? '. ' + (s.note_en || s.note_fr) : '') + '.\n\nBring your grocery list. Can’t make it? Reply to this email, someone is waiting for the spot.\n'];
+    if (s.statut === 'confirme') return ['Switche pas : c’est confirmé, ' + fr, 'Salut!\n\nC’est confirmé : ' + fr + ', ' + s.heure + '.\n' + s.lieu_fr + (s.note_fr ? '. ' + s.note_fr : '') + '.\n\nApporte ta liste d’épicerie. Tu peux plus venir? Réponds à ce courriel' + (s.attente ? ', quelqu’un attend ta place' : '') + '.\n\n---\n\nHi! It’s on: ' + en + ', ' + heureEn(s.heure) + '.\n' + s.lieu_en + (s.note_en || s.note_fr ? '. ' + (s.note_en || s.note_fr) : '') + '.\n\nBring your grocery list. Can’t make it? Reply to this email' + (s.attente ? ', someone is waiting for the spot' : '') + '.\n'];
     return ['Switche pas' + (fr ? ' : ' + fr : ''), 'Salut!\n\n\n---\n\nHi!\n\n'];
   }
   function draw(r) {
